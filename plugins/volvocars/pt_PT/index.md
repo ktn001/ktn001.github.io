@@ -3,6 +3,32 @@ layout : default
 pluginId : volvocars
 plugin : Volvo
 lang: pt_PT
+
+creatorInfos: "Informações sobre o autor"
+cv_scopes: "API para veículos conectados"
+e_scopes: "API de energia"
+ed_scopes: "API do Energy Device"
+l_scopes: "API de aluguer"
+
+
+img01: 01_sign_up_volvodev.png
+img02: 02_select_login_asoc.png
+img03: 03_sign_in_volvodev.png
+img04: 04_open_api_applications.png
+img05: 05_wcreate_application.png
+img06: 06_vcc_keys.png
+img07: 07_publish.png
+img08: 08_creator_info.png
+img09: 09_scopes.png
+img10: 10_redirectURL.png
+img11: 11_public.png
+img12: 12_summary.png
+img13: 13_submit.png
+img14: 14_credentials.png
+img15: 15_configuration.png
+img16: 16_no_account.png
+img17: 17_editCompte.png
+img18: 18_accountLie.png
 ---
 {% capture imagesPath %}/images/{{ page.lang }}/{{ page.plugin }}{% endcapture %}
 # Plugin «volvocars» para o Jeedom
@@ -12,119 +38,171 @@ as APIs da Volvocars.
 
 Obrigado ao @Xav-74. Inspirei-me bastante no seu plugin **My BMW** para o widget e o painel.
 
-# Princípio
+# Requisitos prévios
+{: .num}
+Desde a versão de dezembro de 2026, o plugin utiliza o protocolo seguro OAuth para se autenticar
+nos servidores da Volvo Cars. Para que o processo de associação da sua conta seja bem-sucedido e
+Para que a Volvo possa validar a resposta de autenticação, **o seu servidor Jeedom tem de estar obrigatoriamente
+acessível a partir do exterior via HTTPS** (através dos DNS do Jeedom ou de um nome de domínio personalizado com
+(certificado SSL válido).
+
+  > :warning: O acesso exclusivamente local não permite concluir a autenticação.
+
+# Registo da sua instância no portal Volvo Cars Developer
+{: .num}
+A sua instância do plugin tem de estar registada no site developer.volvocars.com para que
+para que seja possível conceder-lhe acesso aos dados do seu veículo.
+
+  > :bulb: Se estiver a atualizar a partir de uma versão anterior a dezembro de 2026 e estiver a utilizar uma
+  > aplicação não publicada; pode avançar diretamente para [Publicação de
+  > a aplicação](#publicationapplication).<br>
+  > Poderá, em seguida, editar as suas contas existentes.
+
+## Criação de uma conta *developer*
 {: .num}
 
-Este plugin interage com as APIs da Volvocars através da nuvem. Por conseguinte, este plugin
-requer uma ligação à Internet. É também necessário que o seu veículo esteja acessível em
-a aplicação da Volvo Cars.
+1. Aceda à página [https://developer.volvocars.com/](https://developer.volvocars.com/){:target="_blank"}
+1. Clique em **Inscrever-se**
 
-A documentação das APIs indica que estas estão disponíveis para todos os modelos entre
-2015 a 2022. No entanto, parece que esta documentação não está atualizada e que os modelos posteriores
-2022 também estão disponíveis através destas APIs. O plugin foi desenvolvido utilizando um XC40
-elétrica de 2023.
+{% include image.html img=page.img01 %}
+1. Selecione a conta que será utilizada para iniciar sessão no developper.volvocars:
 
-# Modelos compatíveis
+{% include image.html img=page.img02 %}
+1. Introduza o seu nome de utilizador/palavra-passe para o site selecionado no ponto anterior
+
+{% include image.html img=page.img03 %}
+
+## Criação de uma aplicação API
 {: .num}
 
-+ ***Modelos confirmados como compatíveis com o plugin:***
-    + XC40 elétrico (2023)
-    + XC60 híbrido (2022)
-+ ***Modelos confirmados como parcialmente compatíveis com o plugin:***
-+ ***Modelos confirmados como incompatíveis com o plugin:***
+1. Clique no seu nome de utilizador e, em seguida, em **As suas aplicações API**
 
-# As chaves API vcc
-{: .num}
-Para além da conta Volvo ID que utiliza na aplicação Volvo Cars, vai precisar de uma chave API VCC
-pessoal.
-
-Tem de gerar uma chave API VCC (VCC API Key) no site
-[https://developer.volvocars.com/](https://developer.volvocars.com/){:target="_blank"} seguindo
-este procedimento:
-
-1. Clique em **Inscrever-se**:\
-{% include image.html img="sign_up_volvodev.png" %}
-1. Selecione a conta que será associada à sua nova conta developper.volvocars:\
-{% include image.html img="select_login_asoc.png" %}
-1. Introduza o seu nome de utilizador/palavra-passe para o site selecionado no ponto anterior\
-{% include image.html img="sign_in_volvodev.png" %}
-1. Clique no seu nome de utilizador e, em seguida, em **As suas aplicações API**\
-{% include image.html img="open_api_applications.png" %}
+{% include image.html img=page.img04 %}
 1. Introduza um nome para a aplicação que vai criar e, em seguida, clique em **Criar**. Se tiver
 No caso de várias instâncias do Jeedom, é aconselhável criar uma aplicação para cada instância em
-em que o plug-in será
-instalado:\
-{% include image.html img="create_application.png" %}
-1. A sua nova aplicação é criada com um par de chaves API VCC. Poderá sempre voltar
-nesta página para obter a sua chave.\
-{% include image.html img="vcc_keys.png" %}
+em que o plug-in será instalado:
 
-# Instalação e configuração do plugin
+{% include image.html img=page.img05 %}
+1. A sua nova aplicação foi criada com um par de chaves API VCC. Poderá voltar a
+Volte a esta página mais tarde para obter a sua chave.
+
+{% include image.html img=page.img06 %}
+
+## Publicação da aplicação
 {: .num}
 
-## Instalação do plugin
-{: .num}
-O plugin instala-se de forma padrão a partir da loja do Jeedom.
+1. Clique em **Publicar**
 
-Se a instalação dos dependentes não tiver sido iniciada automaticamente após a instalação do plugin,
-Execute-o manualmente. Depois de instalar as dependências, certifique-se de que o daemon está em execução.
+{% include image.html img=page.img07 %}
+
+1. Introduza os seus dados pessoais nos campos de **{{page.creatorInfos}}**
+
+   > :bulb: para *URL dos Termos e Condições*, introduza\
+https://\<o seu Jeedom\>/plugins/volvocars/core/php/conditions.php
+
+{% include image.html img=page.img08 %}
+
+1. Selecione todos os âmbitos de
+   + {{page.cv_scopes}}
+   + {{page.e_scopes}}
+   + {{page.l_scopes}}
+
+{% include image.html img=page.img09 %}
+
+1. Introduza o URL de redirecionamento
+
+   > :bulb: Deve ser `https://<o seu Jeedom>/plugins/volvocars/core/php/oauth.php`\
+\<o seu Jeedom\>: Nome DNS externo do seu Jeedom.
+
+{% include image.html img=page.img10 %}
+  
+1. Introduza as informações públicas (provavelmente será o único público)
+   
+   > :bulb: para *URL dos termos e condições*, introduza\
+`https://<o seu Jeedom>/plugins/volvocars/core/php/conditions.php`
+
+{% include image.html img=page.img11 %}
+
+1. Clique em *Ver resumo*
+
+{% include image.html img=page.img12 %}
+
+1. Clique em *Submit*
+
+{% include image.html img=page.img13 %}
+
+1. Copie o **ID do cliente** e o **Segredo do cliente**. Vai precisar destas informações para
+configurar a conta no plugin.
+
+   > :warning: Já não terá acesso a estas informações. Se as perder, terá de criar uma
+nova aplicação.
+
+{% include image.html img=page.img14 %}
+
+1. Clique em *Fechar*
+
+# Instalação do plugin
+{: .num}
+
+O plugin instala-se normalmente a partir da loja do Jeedom. Depois de o instalar, é necessário
+Ativar e configurar o acesso às APIs da Volvocars.
 
 ## Configuração do plugin
 {: .num}
 
-{% include image.html img="configuration_plugin.png" %}
-+ ***Chave VCC API***
-: Introduza a chave VCC-API-key que gerou no site developer.volvocars.com.
+{% include image.html img=page.img15 %}
 
-+ ***Utilizar o widget do plugin***
-: Selecione esta opção para utilizar o widget do plugin nos painéis de controlo.
-{% include image.html img="widget_electrique.png" -%}
-{% include image.html img="widget_hybrid.png" -%}
-{% include image.html img="widget_thermique.png" %}
+**API**
+: Configurações para o acesso do plugin às APIs
+   + ***Chave VCC-API***
+: Uma das duas chaves **VCC API key**, qualquer uma delas, da aplicação API criada anteriormente.
 
-+ ***Comandos a criar para as aberturas***
-: As APIs da Volvocars devolvem informação do tipo texto sobre o estado das aberturas.
-Este texto está guardado num comando **\*_state** do equipamento.\
-Serão também criados comandos binários **\*_open** e **\*_closed** se a opção **Aberto**
-ou **Fechado** está ativada.
-: Os comandos **\*_open** ou **\*_closed** existentes não são eliminados quando
-a opção correspondente está desativada.
+   + ***ID do cliente***
+: O **ID do cliente** obtido aquando da publicação da aplicação API.
 
-Depois de instalar o plugin, é necessário criar uma conta.
+   + ***Cliente Secreto***
+: O **Cliente Secreto** obtido aquando da publicação da aplicação API.
+
+**Painel de controlo**
+: \
+   + ***Utilizar o widget do plugin***
+: O widget a utilizar no painel de controlo
+
+**Comandos**
+: \
+   + ***As aberturas***
+: É criado, por predefinição, um comando para cada elemento de abertura (porta, janela, etc.). Os valores destes
+os comandos são cadeias de caracteres ('OPEN, CLOSED,...).
+: Se for selecionada a opção «aberto» ou «fechado», serão também criados comandos binários.
+>:bulb: Não serão criados comandos para os veículos existentes. Depois de ativar e
+Depois de guardar estas opções, deve clicar no botão «Criar os comandos em falta»
+no separador «Comandos» de cada veículo.
 
 # As contas
 {: .num}
-{% include image.html img="no_account.png" %}
 
-Clique em *Adicionar*
+Aceda à página do plugin.
 
-{% include image.html img="nom_account.png" %}
+{% include image.html img=page.img16 %}
 
-Introduza o nome da conta e clique em *OK*
+Clique em *Adicionar*. Em seguida, introduza o nome da conta e guarde.
 
-{% include image.html img="edit_account.png" %}
+{% include image.html img=page.img17 %}
 
-Introduza o nome de utilizador e a palavra-passe da conta VolvoId e, em seguida, clique em *OK*
+Agora já pode associar a sua conta diretamente a partir do plugin, seguindo estes passos:
 
-{% include image.html img="edit_otp.png" %}
+1. Clique no botão «Ligar a conta ao seu Volvo ID».
+1. Será aberta automaticamente uma nova aba no seu navegador com a página de início de sessão da Volvo
+ID.
+1. Introduza os seus dados de acesso (endereço de e-mail e palavra-passe) para iniciar sessão. (esta etapa pode
+será automaticamente ignorada se já tiver uma sessão ativa em www.volvocars.com).
+>:bulb: Não se esqueça de clicar em «lembrar-me». Caso contrário, a conta perderá a ligação ao
+>cerca de 30 minutos.
+1. Em seguida, confirme as autorizações (âmbitos) que permitem ao plugin aceder aos dados necessários.
+1. Assim que o procedimento estiver concluído, o separador do navegador irá fechar-se automaticamente e a sua conta
+será associado (pode clicar em «Atualizar» para confirmar).
 
-Introduza o código que a Volvo lhe enviou por e-mail e, em seguida, clique em *OK*.
-
-É necessário introduzir o código para obter um token que será utilizado pelo plugin para
-autenticar os seus acessos às APIs da Volvocars. Este token será renovado automaticamente antes do seu prazo de validade terminar.
-
-O token poderá ser perdido se
-   + Os veículos associados à conta ficam todos desativados durante um determinado período.
-   + O plugin está desativado há mais de um determinado período de tempo.
-   + O Jeedom está inativo há já algum tempo.
-   + Foi restaurado um backup do Jeedom.
-
-Nestes casos, é necessário abrir a edição da conta e guardá-la. Isto reiniciará o procedimento
-para introduzir um novo código enviado por e-mail e, em seguida, obter um novo token.
-
-De acordo com a documentação das APIs, um token expirado pode ser renovado automaticamente até 7 dias após a sua expiração. Mas não consegui verificar isso. Uma vez que os tokens têm uma validade de 30 minutos e são renovados 15 minutos antes da sua expiração, uma interrupção de menos de 15 minutos não deverá ter qualquer consequência.
-
-{% include image.html img="no_car.png" %}
+{% include image.html img=page.img18 %}
 
 # Os veículos
 {: .num}

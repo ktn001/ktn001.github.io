@@ -7,6 +7,13 @@ lang: it_IT
 
 # Note di rilascio
 
+### 01/12/2026 beta
++ Modifica del metodo di autenticazione sul Cloud Volvocar. Si prega di leggere la documentazione!
++ Richiede un accesso esterno al proprio Jeedom (tramite i DNS di Jeedom o un nome di dominio personalizzato)
+con certificato SSL valido).
++ **È molto probabile che le versioni precedenti del plugin non funzionino più a partire dal 1° gennaio**
+  2027.**
+
 ### **29/10/2026** bis
 + Rinnovo del token funzionale
 

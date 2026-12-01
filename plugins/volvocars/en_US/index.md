@@ -3,6 +3,32 @@ layout : default
 pluginId : volvocars
 plugin : Volvo
 lang: en_US
+
+creatorInfos: "Creator information"
+cv_scopes: "Connected Vehicle API"
+e_scopes: "Energy API"
+ed_scopes: "Energy Device API"
+l_scopes: "API Rental"
+
+
+img01: 01_sign_up_volvodev.png
+img02: 02_select_login_asoc.png
+img03: 03_sign_in_volvodev.png
+img04: 04_open_api_applications.png
+img05: 05_wcreate_application.png
+img06: 06_vcc_keys.png
+img07: 07_publish.png
+img08: 08_creator_info.png
+img09: 09_scopes.png
+img10: 10_redirectURL.png
+img11: 11_public.png
+img12: 12_summary.png
+img13: 13_submit.png
+img14: 14_credentials.png
+img15: 15_configuration.png
+img16: 16_no_account.png
+img17: 17_editCompte.png
+img18: 18_accountLie.png
 ---
 {% capture imagesPath %}/images/{{ page.lang }}/{{ page.plugin }}{% endcapture %}
 # "volvocars" plugin for Jeedom
@@ -12,119 +38,171 @@ the Volvocars APIs.
 
 Thanks to @Xav-74—I drew a lot of inspiration from his **My BMW** plugin for the widget and the panel.
 
-# Principle
+# Prerequisites
+{: .num}
+Starting with the December 2026 release, the plugin uses the secure OAuth protocol for authentication
+with Volvo Cars' servers. To ensure that your account linking process is successful and
+In order for Volvo to validate the authentication response, **your Jeedom server must be
+accessible from outside the network via HTTPS** (using Jeedom DNS or a custom domain name with
+(valid SSL certificate).
+
+  > :warning: Local access alone is not sufficient to complete authentication.
+
+# Registering Your Instance in the Volvo Cars Developer Portal
+{: .num}
+Your plugin instance must be registered on the developer.volvocars.com website for it to
+so that you can grant it access to your vehicle's data.
+
+  > :bulb: If you're upgrading from a version released before December 2026 and you're using a
+  > If the app hasn't been published yet, you can skip directly to [Publishing
+  > the app](#publicationapplication).<br>
+  > You will then be able to edit your existing accounts.
+
+## Creating a *developer* account
 {: .num}
 
-This plugin interacts with the Volvocars APIs via the cloud. Therefore, this plugin
-requires an internet connection. Your vehicle must also be accessible in
-the Volvo Cars app.
+1. Go to the page [https://developer.volvocars.com/](https://developer.volvocars.com/){:target="_blank"}
+1. Click **Sign up**
 
-The API documentation states that they are available for all models between
-2015 to 2022. However, it appears that this documentation is not up to date and that models released after
-2022 features are also available via these APIs. The plugin was developed using an XC40
-Electrical Systems of 2023.
+{% include image.html img=page.img01 %}
+1. Select the account you want to use to log in to developper.volvocars:
 
-# Compatible models
+{% include image.html img=page.img02 %}
+1. Enter your username and password for the site selected in the previous step
+
+{% include image.html img=page.img03 %}
+
+## Creating an API application
 {: .num}
 
-+ ***Models confirmed to be compatible with the plugin:***
-    + XC40 Electric (2023)
-    + XC60 Hybrid (2022)
-+ ***Models confirmed to be partially compatible with the plugin:***
-+ ***Models confirmed to be incompatible with the plugin:***
+1. Click on your login name, then click **Your API applications**
 
-# VCC API keys
-{: .num}
-In addition to the Volvo ID account you use in the Volvo Cars app, you'll need a VCC API key
-for the home.
-
-You must generate a VCC API key on the website
-[https://developer.volvocars.com/](https://developer.volvocars.com/){:target="_blank"} by following
-this procedure:
-
-1. Click **Sign up**:\
-{% include image.html img="sign_up_volvodev.png" %}
-1. Select the account that will be associated with your new developper.volvocars account:\
-{% include image.html img="select_login_asoc.png" %}
-1. Enter your username and password for the site selected in the previous step\
-{% include image.html img="sign_in_volvodev.png" %}
-1. Click on your login name, then click **Your API applications**\
-{% include image.html img="open_api_applications.png" %}
+{% include image.html img=page.img04 %}
 1. Enter a name for the app you're about to create, then click **Create**. If you have
 If you have multiple Jeedom instances, it is recommended that you create an app for each instance in
-in which the plugin will be
-Installed:\
-{% include image.html img="create_application.png" %}
-1. Your new app is created using a pair of VCC API keys. You can always come back
-on this page to retrieve your key.\
-{% include image.html img="vcc_keys.png" %}
+on which the plugin will be installed:
 
-# Installing and configuring the plugin
+{% include image.html img=page.img05 %}
+1. Your new app is created using a pair of VCC API keys. You can go back to
+Come back to this page later to retrieve your key.
+
+{% include image.html img=page.img06 %}
+
+## App release
 {: .num}
 
-## Installing the plugin
-{: .num}
-The plugin installs in the standard way from the Jeedom Market.
+1. Click **Publish**
 
-If the installation of the dependencies did not start automatically after the plugin was installed,
-Start it manually. Once the dependencies are installed, make sure the daemon is running.
+{% include image.html img=page.img07 %}
+
+1. Enter your personal information in the fields under **{{page.creatorInfos}}**
+
+   > :bulb: For *Terms and Conditions URL*, enter\
+https://\<your Jeedom\>/plugins/volvocars/core/php/conditions.php
+
+{% include image.html img=page.img08 %}
+
+1. Select all scopes from
+   + {{page.cv_scopes}}
+   + {{page.e_scopes}}
+   + {{page.l_scopes}}
+
+{% include image.html img=page.img09 %}
+
+1. Enter the redirect URL
+
+   > :bulb: Must be `https://<your Jeedom>/plugins/volvocars/core/php/oauth.php`\
+\<your Jeedom\>: External DNS name of your Jeedom.
+
+{% include image.html img=page.img10 %}
+  
+1. Enter the "Public" information (you'll probably be the only audience)
+   
+   > :bulb: For *terms and conditions URL*, enter\
+`https://<your Jeedom>/plugins/volvocars/core/php/conditions.php`
+
+{% include image.html img=page.img11 %}
+
+1. Click *View summary*
+
+{% include image.html img=page.img12 %}
+
+1. Click *Submit*
+
+{% include image.html img=page.img13 %}
+
+1. Copy the **Client ID** and the **Client Secret**. You will need this information to
+Set up the account in the plugin.
+
+   > :warning: You will no longer have access to this information. If you lose it, you will need to create a
+new app.
+
+{% include image.html img=page.img14 %}
+
+1. Click *Close*
+
+# Installing the plugin
+{: .num}
+
+The plugin installs in the standard way from the Jeedom Market. After installing it, you need to
+Enable and configure access to the VolvoCars APIs.
 
 ## Plugin Configuration
 {: .num}
 
-{% include image.html img="configuration_plugin.png" %}
-+ ***VCC API Key***
-: Enter the VCC-API-key you generated on the developer.volvocars.com website.
+{% include image.html img=page.img15 %}
 
-+ ***Use the plugin's widget***
-: Select this option to use the plugin's widget in dashboards.
-{% include image.html img="widget_electrique.png" -%}
-{% include image.html img="widget_hybrid.png" -%}
-{% include image.html img="widget_thermique.png" %}
+**API**
+: Settings for the plugin's access to APIs
+   + ***VCC-API Key***
+: One of the two **VCC API keys**—either one will do—from the API application created above.
 
-+ ***Commands to create for the windows***
-: The Volvocars APIs return information of the text type regarding the status of the doors and windows.
-This text is stored in a **\*_state** command for the device.\
-Binary commands **\*_open** and **\*_closed** will also be created if the **Open** option
-or **Closed** is enabled.
-: Existing **\*_open** or **\*_closed** commands are not removed when
-The corresponding option is turned off.
+   + ***Client ID***
+: The **Client ID** obtained when publishing the API application.
 
-Once the plugin is installed, you'll need to create an account.
+   + ***Secret Client***
+: The **Secret Client** obtained when publishing the API application.
+
+**Dashboard**
+: \
+   + ***Use the plugin's widget***
+: The widget to use in the dashboard
+
+**Commands**
+: \
+   + ***Windows and Doors***
+: By default, a command is created for each opening (port, window, etc.). The values of these
+Commands are strings of characters ('OPEN, CLOSED,...).
+: If the `open` or `closed` option is selected, binary commands will also be created.
+>:bulb: Commands will not be created for existing vehicles. After activating and
+After saving these options, you must click the "Create Missing Commands" button
+on the "Commands" tab for each vehicle.
 
 # Accounts
 {: .num}
-{% include image.html img="no_account.png" %}
 
-Click *Add*
+Go to the plugin page.
 
-{% include image.html img="account_name.png" %}
+{% include image.html img=page.img16 %}
 
-Enter the account name, then click *OK*
+Click *Add*, then enter the account name and save.
 
-{% include image.html img="edit_account.png" %}
+{% include image.html img=page.img17 %}
 
-Enter your VolvoID account username and password, then click *OK*
+You can now link your account directly from the plugin by following these steps:
 
-{% include image.html img="edit_otp.png" %}
+1. Click the "Link account to your Volvo ID" button.
+1. A new tab will automatically open in your browser, taking you to the Volvo login page
+ID.
+1. Enter your login information (email address and password) to log in. (This step may
+will be automatically ignored if you already have an active session at www.volvocars.com).
+>:bulb: Don't forget to click "Remember Me." Otherwise, the account will lose its connection to the
+>in about 30 minutes.
+1. Next, confirm the permissions (scopes) that allow the plugin to access the necessary data.
+1. Once the process is complete, the browser tab will close automatically and your account
+will be linked (You can click `Refresh` to confirm this).
 
-Enter the code that Volvo sent you by email, then click *OK*.
-
-You must enter the code to obtain a token that the plugin will use to
-Authenticate access to the Volvocars APIs. This token will be automatically renewed before it expires.
-
-The token may be lost if
-   + All vehicles associated with the account are deactivated for a certain period of time.
-   + The plugin has been disabled for more than a certain amount of time.
-   + Jeedom has been down for quite some time.
-   + A Jeedom backup has been restored.
-
-In these cases, you need to open the account settings and save them. This will restart the process.
-to enter a new code sent by email and then obtain a new token.
-
-According to the API documentation, an expired token can be automatically renewed up to 7 days after it expires. However, I haven’t been able to verify this. Since tokens are valid for 30 minutes and are renewed 15 minutes before they expire, an outage lasting less than 15 minutes shouldn’t have any consequences.
-
-{% include image.html img="no_car.png" %}
+{% include image.html img=page.img18 %}
 
 # Vehicles
 {: .num}
