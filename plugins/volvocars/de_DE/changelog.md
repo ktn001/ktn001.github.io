@@ -7,6 +7,13 @@ lang: de_DE
 
 # Versionshinweise
 
+### 01.12.2026 Beta
++ Änderung der Authentifizierungsmethode in der Volvocar-Cloud. Bitte lesen Sie die Dokumentation!
++ Erfordert einen externen Zugriff auf Ihr Jeedom (über die Jeedom-DNS oder einen benutzerdefinierten Domainnamen)
+(mit gültigem SSL-Zertifikat).
++ **Ältere Versionen des Plugins werden höchstwahrscheinlich ab dem 1. Januar nicht mehr funktionieren.**
+  2027.**
+
 ### **29.10.2026** bis
 + Erneuerung des Funktionstokens
 

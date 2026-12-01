@@ -7,6 +7,13 @@ lang: en_US
 
 # Release Notes
 
+### December 1, 2026 beta
++ Change in the authentication method on the Volvocar Cloud. Please read the documentation!
++ Requires external access to your Jeedom (via Jeedom DNS or a custom domain name)
+with a valid SSL certificate).
++ **Previous versions of the plugin will most likely no longer work as of January 1
+  2027.**
+
 ### **October 29, 2026** bis
 + Functional token renewal
 
