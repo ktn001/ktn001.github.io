@@ -5,6 +5,9 @@
 // couleur de la page
 $couleur : "grey";
 
+// couleur des titres
+$couleur_h : #95c12b;
+
 // Couleur de base des élément "materialize"
 $primary-color: color( $couleur , "lighten-4"); 
 
@@ -27,8 +30,10 @@ $h6-fontsize: 1.0rem !default;
 @import 'materialize/materialize';
  
 body {
-	//background-color: color($couleur, "lighten-5");
-	background-color: cornsilk;
+	background-color: rgb(240,241,242);
+	scrollbar-width: thin;
+	scrollbar-color: rgb(140,140,148) transparent !important;
+	color: rgb(115,115,115);
 	h1:not(:first-of-type) {
 		margin-top : 1.8em;
 	}
@@ -91,7 +96,7 @@ nav .brand-logo {
 	height: calc(100% - 65px);
 	h1, h2, h3, h4 {
 		text-align: left;
-		color: color($couleur,"darken-3");
+		color: $couleur_h;
 	}
 
 	h1.num:before {
@@ -141,6 +146,9 @@ nav .brand-logo {
 		max-width:100%;
 	}
 
+	hr {
+		color: $couleur_h;	
+	}
 	div.language-plaintext{
 		background-color: color($couleur, "lighten-4");
 		pre {

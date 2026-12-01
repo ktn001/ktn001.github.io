@@ -76,8 +76,8 @@ $('.sel_lang').on('change',function() {
 })
 
 $('blockquote').css({"padding-bottom":"1px"});
-$('blockquote p img[title*="warning"]').closest('blockquote').css('background', "red");
-$('blockquote p img[title*="bulb"]').closest('blockquote').css('background', "#70db70");
+$('blockquote p img[title*="warning"]').closest('blockquote').css({'background': "red", "color":"darkblue"});
+$('blockquote p img[title*="bulb"]').closest('blockquote').css({'background':"#70db70","color":"darkblue"});
 $('blockquote p img[title]').closest('p').css({"text-indent":"-35px","margin-left":"30px","margin-right":"1em"});
 $('blockquote p img[title]').css({"width":"30px","height":"30px","position":"relative",top:"10px"});
 
