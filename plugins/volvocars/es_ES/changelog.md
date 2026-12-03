@@ -7,6 +7,10 @@ lang: es_ES
 
 # Notas de la versión
 
+### 03/12/2026 beta
++ Se ha corregido un error relacionado con la URL de redirección para las instancias que se encuentran detrás del DNS de Jeedom.
++ La URL se puede ver, corregir y copiar en la página de configuración del complemento
+
 ### 01/12/2026 beta
 + Cambio en el método de autenticación en la nube de Volvocar. ¡Por favor, lee la documentación!
 + Requiere acceso externo a tu Jeedom (a través de los DNS de Jeedom o de un nombre de dominio personalizado)

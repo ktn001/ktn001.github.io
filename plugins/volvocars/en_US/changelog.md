@@ -7,6 +7,10 @@ lang: en_US
 
 # Release Notes
 
+### December 3, 2026 beta
++ Fixed a bug related to the redirect URL for instances behind Jeedom's DNS.
++ The URL can be viewed, edited, and copied on the plugin's configuration page
+
 ### December 1, 2026 beta
 + Change in the authentication method on the Volvocar Cloud. Please read the documentation!
 + Requires external access to your Jeedom (via Jeedom DNS or a custom domain name)
