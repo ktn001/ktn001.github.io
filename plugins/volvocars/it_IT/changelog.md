@@ -7,6 +7,10 @@ lang: it_IT
 
 # Note di rilascio
 
+### 03/12/2026 beta
++ Correzione di un bug relativo all'URL di reindirizzamento per le istanze dietro il DNS di Jeedom.
++ L'URL può essere visualizzato, modificato e copiato nella pagina di configurazione del plugin
+
 ### 01/12/2026 beta
 + Modifica del metodo di autenticazione sul Cloud Volvocar. Si prega di leggere la documentazione!
 + Richiede un accesso esterno al proprio Jeedom (tramite i DNS di Jeedom o un nome di dominio personalizzato)

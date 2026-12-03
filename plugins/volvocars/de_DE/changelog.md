@@ -7,6 +7,10 @@ lang: de_DE
 
 # Versionshinweise
 
+### 03.12.2026 Beta
++ Behebung eines Fehlers im Zusammenhang mit der Weiterleitungs-URL für Instanzen hinter dem Jeedom-DNS.
++ Die URL kann auf der Konfigurationsseite des Plugins angezeigt, korrigiert und kopiert werden.
+
 ### 01.12.2026 Beta
 + Änderung der Authentifizierungsmethode in der Volvocar-Cloud. Bitte lesen Sie die Dokumentation!
 + Erfordert einen externen Zugriff auf Ihr Jeedom (über die Jeedom-DNS oder einen benutzerdefinierten Domainnamen)
