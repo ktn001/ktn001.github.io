@@ -29,6 +29,7 @@ img15: 15_configuration.png
 img16: 16_no_account.png
 img17: 17_editCompte.png
 img18: 18_accountLie.png
+img19: 19_configuration_nooauth.png
 ---
 {% capture imagesPath %}/images/{{ page.lang }}/{{ page.plugin }}{% endcapture %}
 # PLugin "volvocars" pour Jeedom
@@ -47,6 +48,36 @@ accessible depuis l'extérieur en HTTPS** (via les DNS Jeedom ou un nom de domai
 certificat SSL valide).
 
   > :warning: Un accès uniquement local ne permet pas de finaliser l'authentification.
+
+## Définition de l'URI de redirection
+{: .num}
+
+Vous verrez plus bas que vous devrez indiquer un URI de redirection lors de la préparation de
+l'authentification sur le site de volvocars. Lors du processus d'authentification, le plugin devra
+fournir une URI de redirection qui devra être sctictement identique à celle qui a été indiquée sur
+volvocars.
+
+Cette URI doit être au format \
+`https://<Nom.DNS.externe.jedoom>/plugins/volvocars/core/php/oauth.php`
+
+Pour s'assurer que l'URI indiquée lors de la préparation sur volvocars est identique à l'URI qui
+sera envoyée par le plugin est de commencer par installer le plugin depuis le market Jeedom, de
+l'activer puis d'ouvrir sa page de configuration.
+
+{% include image.html img=page.img19 %}
+
+vous pouvez cliquer sur l'icone ![magic](https://api.iconify.design/fa-solid/magic.svg) pour
+renseigner le champ `Redirect uri` avec la valeur qui sera envovée par le plugin.
+
+Sauvegardez puis cliquez sur l'icone ![copy](https://api.iconify.design/fa-solid/copy.svg) pours
+copier l'uri dans le press papier. Vous pourrez alors copier cette URI dans la barre d'adresse du
+browser et vérifier que vous arrivez bien sur une page blanche avec le texte **TEST OK**.
+
+Si ce n'est pas le cas, corrigez l'uri dans la page de configuration du plugin et recommencez le
+test.
+
+>:bulb: Il est inutile d'aller plus loin tant que l'uri de redirection de fonctionne pas!
+
 
 # Enregistrement de votre instance dans le portail Volvo Cars Developer
 {: .num}
