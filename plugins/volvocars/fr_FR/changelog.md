@@ -7,6 +7,11 @@ lang: fr_FR
 
 # Release notes
 
+### **2026/12/05**
++ Passage de le dernière beta en stable
+
+  Changement de la méthode d'authentification **Lisez la DOC avant de mettre le plugin à jour**
+
 ### 2026/12/03 beta
 + Correction d'un bug relatif à l'url de redirection pour les instances derrière le DNS de Jeedom.
 + L'url peut être vue, corrigée et copiée dans la page de configuration du plugin
