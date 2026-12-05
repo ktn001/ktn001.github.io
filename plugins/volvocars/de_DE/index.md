@@ -29,6 +29,7 @@ img15: 15_configuration.png
 img16: 16_no_account.png
 img17: 17_editCompte.png
 img18: 18_accountLie.png
+img19: 19_configuration_nooauth.png
 ---
 {% capture imagesPath %}/images/{{ page.lang }}/{{ page.plugin }}{% endcapture %}
 # „volvocars“-Plugin für Jeedom
@@ -47,6 +48,36 @@ von außen über HTTPS** erreichbar (über die Jeedom-DNS oder einen benutzerdef
 (gültiges SSL-Zertifikat).
 
   > :warning: Bei rein lokalem Zugriff kann die Authentifizierung nicht abgeschlossen werden.
+
+## Festlegen der Umleitungs-URI
+{: .num}
+
+Wie Sie weiter unten sehen werden, müssen Sie bei der Vorbereitung von
+die Authentifizierung auf der Website von volvocars. Während des Authentifizierungsprozesses muss das Plugin
+Geben Sie eine Weiterleitungs-URI an, die genau mit der übereinstimmen muss, die unter
+Volvocars.
+
+Diese URI muss im Format \ vorliegen
+`https://<externer.DNS-Name.jedoom>/plugins/volvocars/core/php/oauth.php`
+
+Um sicherzustellen, dass die bei der Erstellung auf volvocars angegebene URI mit der URI übereinstimmt, die
+die vom Plugin gesendet wird, besteht darin, zunächst das Plugin aus dem Jeedom-Market zu installieren, um
+Es aktivieren und anschließend die Konfigurationsseite öffnen.
+
+{% include image.html img=page.img19 %}
+
+Sie können auf das Symbol ![magic](https://api.iconify.design/fa-solid/magic.svg) klicken, um
+Geben Sie im Feld „Redirect URI“ den Wert ein, der vom Plugin gesendet wird.
+
+Speichern Sie die Datei und klicken Sie dann auf das Symbol ![copy](https://api.iconify.design/fa-solid/copy.svg), um
+Kopieren Sie die URI in die Zwischenablage. Anschließend können Sie diese URI in die Adressleiste des
+Öffnen Sie den Browser und überprüfen Sie, ob Sie tatsächlich auf eine leere Seite mit dem Text **TEST OK** gelangen.
+
+Falls dies nicht der Fall ist, korrigieren Sie die URL auf der Konfigurationsseite des Plugins und starten Sie den Vorgang erneut.
+Test.
+
+>:bulb: Es macht keinen Sinn, weiterzumachen, solange die Umleitungs-URI nicht funktioniert!
+
 
 # Registrierung Ihrer Instanz im Volvo Cars Developer-Portal
 {: .num}

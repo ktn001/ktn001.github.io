@@ -29,6 +29,7 @@ img15: 15_configuration.png
 img16: 16_no_account.png
 img17: 17_editCompte.png
 img18: 18_accountLie.png
+img19: 19_configuration_nooauth.png
 ---
 {% capture imagesPath %}/images/{{ page.lang }}/{{ page.plugin }}{% endcapture %}
 # Complemento «volvocars» para Jeedom
@@ -47,6 +48,36 @@ accesible desde el exterior mediante HTTPS** (a través de los DNS de Jeedom o u
 (certificado SSL válido).
 
   > :warning: El acceso únicamente local no permite completar la autenticación.
+
+## Definición del URI de redirección
+{: .num}
+
+Más abajo verás que tendrás que indicar un URI de redirección al configurar
+la autenticación en la página web de volvocars. Durante el proceso de autenticación, el complemento deberá
+proporcionar una URI de redirección que deberá ser exactamente igual a la que se ha indicado en
+volvocars.
+
+Esta URI debe tener el formato \
+`https://<Nombre.DNS.externo.jedoom>/plugins/volvocars/core/php/oauth.php`
+
+Para asegurarse de que el URI indicado durante la configuración en volvocars sea idéntico al URI que
+que enviará el complemento es empezar por instalar el complemento desde el Jeedom Market, para
+activarla y, a continuación, abrir su página de configuración.
+
+{% include image.html img=page.img19 %}
+
+¡Puedes hacer clic en el icono ![magic](https://api.iconify.design/fa-solid/magic.svg) para
+Rellena el campo «Redirect URI» con el valor que enviará el complemento.
+
+Guarda y, a continuación, haz clic en el icono ![copiar](https://api.iconify.design/fa-solid/copy.svg) para
+Copia la URI en el portapapeles. A continuación, podrás pegar esa URI en la barra de direcciones del
+Navega por la web y comprueba que se abre una página en blanco con el texto **PRUEBA OK**.
+
+Si no es así, corrige la URI en la página de configuración del complemento y vuelve a intentar el
+prueba.
+
+>:bulb: ¡No tiene sentido seguir adelante mientras la URL de redirección no funcione!
+
 
 # Registro de tu instancia en el portal Volvo Cars Developer
 {: .num}
