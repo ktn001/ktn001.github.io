@@ -7,6 +7,11 @@ lang: de_DE
 
 # Versionshinweise
 
+### **2026/12/05**
++ Umstellung von der letzten Beta-Version auf die stabile Version
+
+Änderung der Authentifizierungsmethode **Lesen Sie die Dokumentation, bevor Sie das Plugin aktualisieren**
+
 ### 03.12.2026 Beta
 + Behebung eines Fehlers im Zusammenhang mit der Weiterleitungs-URL für Instanzen hinter dem Jeedom-DNS.
 + Die URL kann auf der Konfigurationsseite des Plugins angezeigt, korrigiert und kopiert werden.

@@ -7,6 +7,11 @@ lang: es_ES
 
 # Notas de la versión
 
+### **2026/12/05**
++ Paso de la última versión beta a la versión estable
+
+Cambio en el método de autenticación **Lee la documentación antes de actualizar el complemento**
+
 ### 03/12/2026 beta
 + Se ha corregido un error relacionado con la URL de redirección para las instancias que se encuentran detrás del DNS de Jeedom.
 + La URL se puede ver, corregir y copiar en la página de configuración del complemento
