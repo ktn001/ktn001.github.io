@@ -82,7 +82,6 @@ Des templates sont prévus dans le plugin pour les modèles suivants:
 # Installation et configuration du plugin
 {: .num}
 
-
 ## Installation du plugin
 {: .num}
 
@@ -92,7 +91,7 @@ installé, il faut l'activer puis lancer l'installation des dépendances
 ## Configuration du plugin
 {: .num}
 
-{% include image.html img=img01 %}
+{% include image.html img=page.img01 %}
 
 + **Plugin**
 : Configuration globale du plugin:
@@ -153,7 +152,7 @@ non manageables.
 
 Sur la page de gestion du plugin, cliquer sur l'icône `synchronisation`:
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 Un équipement Jeedom est automatiquement créé pour chaque appareil détecté.
 
@@ -172,12 +171,12 @@ Un équipement Jeedom est automatiquement créé pour chaque appareil détecté.
 
 Sur la page de gestion du plugin, cliquer sur l'icône `Ajouter`:
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 Il faut saisir le nom du nouvel équipement avant d'accéder à la page de
 configuration de l'équipement.
 
-{% include image.html img=img03 %}
+{% include image.html img=page.img03 %}
 
 Il faut alors
 + Sélectionner le type d'équipement. La liste des paramètres spécifiques sera
@@ -191,10 +190,10 @@ Il faut alors
 > :bulb: Le n° de série doit être unique mais, pour le moment, le plugin ne le vérifie pas.
 
 ##### Equipement manageable:
-{% include image.html img=img04 %}
+{% include image.html img=page.img04 %}
 
 ##### Equipement non manageable:
-{% include image.html img=img05 %}
+{% include image.html img=page.img05 %}
 
 ## Finalisation de la configuration
 {: .num}
@@ -285,10 +284,10 @@ lorsque l'appareil répond à la demande du deamon.
   `<jours> <heures>:<minute>` (`<heures>:<minutes>` si jours = 0)
 
   ##### Widget et popup dashboard:
-  {% include image.html img=img06 %} {% include image.html img=img08 %}
+  {% include image.html img=page.img06 %} {% include image.html img=page.img08 %}
 
   ##### Widget et popup mobile:
-  {% include image.html img=img07 %} {% include image.html img=img09 %}
+  {% include image.html img=page.img07 %} {% include image.html img=page.img09 %}
 + La commande info `guest_remaining` indique le temps restant avant la désactivation
   du WiFi guest. Cette durée en enregistrée en minutes.
 
@@ -312,11 +311,11 @@ Les débit CPL sont remontés des appareils toutes le 5 minutes. Le valeurs sont
 enregistrées dans la base de données et sont conservées durant la période le rétention
 configurée sur la page de configuration du plugin.
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 Un click sur l'icône `Réseaux CPL` ouvre un modal de présentation des débits CPL.
 
-{% include image.html img=img10 %}
+{% include image.html img=page.img10 %}
 
 ## Les réseaux
 {: .num}
@@ -348,13 +347,13 @@ Si l'option correspondante a été activée dans la configuration du plugin, des
 la création commandes de débit pour les flux ascendants et descendants sont affichés sur
 la page de gestion des commandes d'un équipement.
 
-{% include image.html img=img11 %}
+{% include image.html img=page.img11 %}
 
 Un click sur ces bouton ajoute une commande à la liste des commandes de l'équipement.
 Le logicalId de la nouvelle commande est `rate_upload` (débits sortants) ou
 `rate_download` (débit entrant).
 
-{% include image.html img=img12 %}
+{% include image.html img=page.img12 %}
 
 Vous devez alors saisir un nom pour la commande et vérifier si l'équipement cible
 (**Flux vers:** ou **Flux depuis:**) proposé est correct avant de sauvegarder l'équipement.
@@ -365,9 +364,9 @@ Vous devez alors saisir un nom pour la commande et vérifier si l'équipement ci
 Le bouton `Commandes de débit` ouvre un popup avec une listes des incohérences dans les
 configurations des commandes de débit.
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
-{% include image.html img=img13 %}
+{% include image.html img=page.img13 %}
 
 ### Remarques
 {: .num}
@@ -424,12 +423,12 @@ respectée.
 ## Association de noms aux adresses mac
 {: .num}
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 Le bouton `Adresses mac` de la page de gestion du plugin ouvre un modal pour
 gestion des adresses mac des équipements qui se sont connectés au réseaux Wifi.
 
-{% include image.html img=img14 %}
+{% include image.html img=page.img14 %}
 
 Les noms associés ici aux adresses mac seront utilisés en lieu et place des adresse mac
 les graphiques.
@@ -439,7 +438,7 @@ les graphiques.
 
 Le panel est accessible via le menu **Accueil**
 
-{% include image.html img=img15 %}
+{% include image.html img=page.img15 %}
 
 Le panel ne contient deux *tabs*:
 * Un nommé `Débits CPL` pour l'historique des débits entre les équipements CPL
@@ -451,7 +450,7 @@ Le panel ne contient deux *tabs*:
 A son ouverture, le tab présente un graphique de l'historique des débits entre
 deux appareils.
 
-{% include image.html img=img16 %}
+{% include image.html img=page.img16 %}
 
 Il est possible:
 + D'ajouter u graphique via le bouton `Ajouter un graphique`
@@ -465,9 +464,9 @@ Je vous laiss découvrir les autres fonctionalités du graphique.
 
 Ce tab permet de visualiser l'historique des connections WiFi à un point d'accès (AP):
 
-{% include image.html img=img17 %}
+{% include image.html img=page.img17 %}
 
 Ce tab permet également de visualiser l'historique des connections WiFi d'une équipement Wifi (client):
 
-{% include image.html img=img18 %}
+{% include image.html img=page.img18 %}
 

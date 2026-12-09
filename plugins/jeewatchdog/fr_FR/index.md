@@ -132,6 +132,8 @@ Pour configurer WiFi du Shelly, il faut
 **Vous pouvez vous reconnecter à votre réseau wifi.**
 
 ### Configuration du password d'administration
+{: .num}
+
 1. Ouvrir la page WEB à la nouvelle adresse du Shelly
 1. Cliquer sur `Settings` dans le menu à gauche
 1. Cliquer sur `Authentication` dans la partie centrale de la page (sous **Device Settings**)
@@ -152,6 +154,7 @@ paramétrage. Il suffit de l'activer après l'installation.
 {% include image.html img=page.img09 %}
 
 # Création et configuration d'un équipement
+{: .num}
 
 La configuration d'un équipement se fait à partir du menu **plugins → Monitoring → jeewatchdog**. Le
 bouton **Ajouter** permet de créer un nouvel équipement, un click sur un équipement ouvre sa page de
@@ -260,6 +263,7 @@ démarrage de Jeedom.
 {% include image.html img=page.img12 %}
 
 # Le mode maintenance
+{: .num}
 
 Lorsqu'il est en mode maintenance, le Shelly ne coupe pas l'alimentation du serveur Jeedom s'il ne
 donne pas de signe de vie.
@@ -268,6 +272,7 @@ Selon le modèle,  le shelly est configuré avec un bouton de maintenant physiqu
 maintenance virtuel.
 
 ## Le bouton de maintenance physique
+{: .num}
 
 L'interrupteur de maintenance doit être connecté à la borne `SW` du Shelly.
 
@@ -277,3 +282,4 @@ changements d'état de l'interrupteur sont donc pris en compte même si Jeedom e
 La commande *maintenance* permet de connaître la position de l'interrupteur.
 
 ## Le bouton de maintenance virtuel
+{: .num}

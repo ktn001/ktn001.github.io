@@ -5,17 +5,21 @@
 
     /* Les couleurs */
 
-    --color:        #c0c0c0;
-    --color1:       #70ffff;
-    --bg:           #001515;
-    --bg1:          #002525;
-    --bg1-hover:    #202929;
-    --bg2:          #003232;
-    --img-bg-color: #60c0c0;
+    --color:           #c0c0c0; /* couleur de texte normal                         */
+    --num_color:       #70ffff; /* couleur numérotation titres                     */
+    --bg:              #001515; /* couleur de fond par défaut                      */
+    --bg-plgn-entry:   #002525; /* couleur de fond de la liste des plugins         */
+    --bg-plgn-hover:   #202929;
+    --bg-plgn-head:    #003232; /* couleur de fond de l'en-tête de list de plugins */
+    --img-bg-color:    #60c0c0; 
 
-    --top-bg: #000303;
-    --top-bg-hover: #003030;
-    --top-color: #e8ffff;
+    --bg-table:        #002020;
+    --bg-table-header: #003232;
+    --table-border-color: #004040;
+
+    --top-bg:          #000303;
+    --top-bg-hover:    #003030;
+    --top-color:       #e8ffff;
     --top-color-hover: #ffffff;
 
     --bg-tip:               #004730;
@@ -25,7 +29,7 @@
 
     /* les formes */
 
-    --border-radius: 10px;
+    --border-radius: 15px;
 
     /* pour les transitions de la listes de plugins */
 
@@ -189,14 +193,11 @@ select#sel_lang {
 }
 
 #docsIndex details[name=kind] {
-    background-color: var(--bg2);
-    border-width: 1px 0px 1px 0px;
-    border-style: solid;
-    border-color: var(--bg1-hover);
+    background-color: var(--bg-plgn-head);
 }
     
 #docsIndex details[name=subject] {
-    background-color: var(--bg1);
+    background-color: var(--bg-plgn-entry);
 }
 
 #docsIndex details[name=kind] > summary {
@@ -214,7 +215,7 @@ select#sel_lang {
 
 #docsIndex summary:hover,
 #docsIndex div.page:hover {
-    background-color: var(--bg1-hover);
+    background-color: var(--bg-plgn-hover);
 }
     
 #docsIndex div.page {
@@ -239,7 +240,7 @@ select#sel_lang {
 #content h3.num:before,
 #content h4.num:before {
     content: attr(data-num) ": ";
-    color: var(--color1);
+    color: var(--num_color);
 }
 
 #toc > *:first-child {
@@ -247,7 +248,7 @@ select#sel_lang {
 }
 #toc a.tocEntry.num:before {
     content: attr(data-num);
-    color: var(--color1);
+    color: var(--num_color);
 }
 
 #toc a.tocEntry.num:before {
@@ -258,11 +259,20 @@ select#sel_lang {
     display: flex;
     gap: 5px;
     font-size: 0.8rem;
-    margin: 1px 2px 0px 5px;
+    margin: 0px 2px 0px 5px;
+    padding-left: 3px;
+    border-left-color: var(--color);
+    border-left-width: 1px;
+    border-left-style: solid;
 }
 
 #toc a:hover {
-    background-color: var(--bg1-hover);
+    background-color: var(--bg-plgn-hover);
+}
+
+#toc a.active {
+    border-left-width: 3px;
+    padding-left: 1px;
 }
 
 #content blockquote {
@@ -293,6 +303,41 @@ select#sel_lang {
     background-color: var(--img-bg-color); 
 }
 
+#content table {
+    background-color: var(--bg-table);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    border-spacing: 0;
+    font-size: 0.9rem;
+}
+
+#content table thead {
+    text-align: left;
+    background-color: var(--bg-table-header);
+}
+
+#content table td {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--table-border-color);
+}
+
+#content table th,
+#content table td {
+    padding: 4px 10px;
+}
+
+#content table td.subtitle {
+    background-color: rgba(0,0,0,0.05);
+    border-top: 3px solid rgba(0,0,0,0.24);
+    text-align: center;
+    font-weight: bold;
+}
+
+#content table.commandes,
+#content table.endpoint {
+    font-size: 10px;
+}
 
 
 
@@ -448,22 +493,6 @@ select#sel_lang {
 //
 //    code.language-plaintext {
 //        background-color: rgba(0,0,0,0.15);
-//    }
-//
-//    table {
-//        td, th {
-//            padding: 4px 10px;
-//        }
-//        td.subtitle {
-//            background-color: rgba(0,0,0,0.05);
-//            border-top: 3px solid rgba(0,0,0,0.24);
-//            text-align: center;
-//            font-weight: bold;
-//        }
-//    }
-//    table.commandes,
-//    table.endpoint {
-//        font-size: 10px;
 //    }
 //
 ////@media only screen and (max-width : 992px) {

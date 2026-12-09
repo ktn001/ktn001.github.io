@@ -213,7 +213,7 @@ texte et de l'image:
 
 donne
 
-{% include image.html img="etat_5_notext.png" %}
+{% include image.html img=page.img15 %}
 
 ### Verrouillage du câble
 {: .num}

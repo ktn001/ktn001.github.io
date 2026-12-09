@@ -34,6 +34,21 @@ if (typeof frontEnd === "undefined") {
     },
 
     setNumbersAndToc: function() {
+      let observationOptions = {
+        root: document.getElementById('content'),
+        rootMargin: "0px 0px 0px 0px",
+        threshold: 1.0
+      }
+      let observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          let tocEntry = document.querySelector('.tocEntry[href="#' + entry.target.id + '"]')
+          if (entry.isIntersecting) {
+            tocEntry.classList.add('active')
+          } else {
+            tocEntry.classList.remove('active')
+          }
+        })
+      }, observationOptions)
       let l1 = 0, l2 = 0, l3 = 0, l4 = 0, lId = 0
 
       content = document.getElementById('content')
@@ -62,6 +77,7 @@ if (typeof frontEnd === "undefined") {
         tocEntry.dataset.level = tag
         tocEntry.innerText = title.innerText
         toc.appendChild(tocEntry)
+        observer.observe(title)
       })
 
       
@@ -145,10 +161,3 @@ frontEnd.init()
 //    }
 //  },200)
 //})
-//
-//$('blockquote').css({"padding-bottom":"1px"});
-//$('blockquote p img[title*="warning"]').closest('blockquote').css({'background': "red", "color":"darkblue"});
-//$('blockquote p img[title*="bulb"]').closest('blockquote').css({'background':"#70db70","color":"darkblue"});
-//$('blockquote p img[title]').closest('p').css({"text-indent":"-35px","margin-left":"30px","margin-right":"1em"});
-//$('blockquote p img[title]').css({"width":"30px","height":"30px","position":"relative",top:"10px"});
-//
