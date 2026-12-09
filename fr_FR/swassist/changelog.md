@@ -1,9 +1,9 @@
 ---
 layout : default
-title : swassist
-plugin : swassist
+pluginId : swassist
 lang: fr_FR
 ---
+{% include init_vars %}
 
 # Release notes
 

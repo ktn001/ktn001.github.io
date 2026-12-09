@@ -1,10 +1,10 @@
 ---
 layout: default
 lang: fr_FR
+utilId: traduitjdm
 ---
 # Documentation de "*traduitjdm*"
 
----
 > *traduitjdm* est un programme, en Python, d'aide à la traduction des plugins de [Jeedom](http://jeedom.com)   
 > Le programme peut être téléchargé depuis la page [release_note](release_notes.html)
 

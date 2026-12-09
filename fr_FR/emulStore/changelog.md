@@ -1,9 +1,10 @@
 ---
 layout : default
-title : emulStore
-plugin : emulStore
+pluginId : emulStore
 lang: fr_FR
 ---
+{% include init_vars %}
+
 # Release notes
 
 **IMPORTANT**

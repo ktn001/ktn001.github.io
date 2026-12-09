@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : devolo_cpl
-plugin : devolo_cpl
 lang: fr_FR
+
 img01: 01_configuration_plugin.png
 img02: 02_icones_gestion_plugin.png
 img03: 03_equipement_non_configure.png
@@ -22,7 +22,9 @@ img16: 16_panel_debits_CPL.png
 img17: 17_panel_wifi_AP.png
 img18: 18_panel_wifi_client.png
 ---
-# PLugin "devolo_cpl" pour Jeedom
+{% include init_vars %}
+
+# Plugin "{{pluginLabel}}" pour Jeedom.
 
 Le plugin permet d'intégrer les équipements CPL de Devolo dans Jeedom
 

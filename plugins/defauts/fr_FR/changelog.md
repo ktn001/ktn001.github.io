@@ -1,9 +1,9 @@
 ---
 layout : default
-title : defauts
 plugin: defauts
 lang : fr_FR
 ---
+{% include init_vars %}
 
 # Release notes
 

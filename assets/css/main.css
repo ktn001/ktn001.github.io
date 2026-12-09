@@ -1,0 +1,493 @@
+---
+---
+
+:root {
+
+    /* Les couleurs */
+
+    --color:        #c0c0c0;
+    --color1:       #70ffff;
+    --bg:           #001515;
+    --bg1:          #002525;
+    --bg1-hover:    #202929;
+    --bg2:          #003232;
+    --img-bg-color: #60c0c0;
+
+    --top-bg: #000303;
+    --top-bg-hover: #003030;
+    --top-color: #e8ffff;
+    --top-color-hover: #ffffff;
+
+    --bg-tip:               #004730;
+    --bg-warning:           #501010;
+    --border-color-tip:     #00a000;
+    --border-color-warning: #a00000;
+
+    /* les formes */
+
+    --border-radius: 10px;
+
+    /* pour les transitions de la listes de plugins */
+
+    interpolate-size: allow-keywords;
+
+}
+
+    /* Les zones de la page */
+
+body {
+    font-family: sans-serif;
+    height: 100vh;
+    max-width: 100vw;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 250px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "topbar   topbar  topbar"
+        "sideMenu content toc"
+        "footer   footer  footer";
+}
+
+.topbar {
+    grid-area: topbar;
+}
+
+.sideMenu {
+    grid-area: sideMenu;
+    overflow-y: auto;
+}
+
+#content {
+    grid-area: content;
+    overflow: auto;
+}
+
+.toc {
+    grid-area: toc;
+}
+
+.foot {
+    grid-area: footer;
+}
+
+    /* Dynamique de la page */
+
+.collapsible {
+    transition: max-height 0.3s ease-out;
+    overflow: hidden;
+}
+
+.collapsible.is-collapsed {
+}
+
+    /* Styles de page */
+
+body {
+    background-color: var(--bg);
+    color: var(--color);
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+svg:has(+ #sel_lang) {
+    position: relative;
+    top: 5px;
+}
+select#sel_lang {
+    font-size: inherit;
+    color: inherit;
+    background-color: inherit;
+    border-width: 0px 0px 1px 0px;
+    border-color: var(--color);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    color: var(--top-color);
+    background-color: var(--top-bg);
+}
+
+.topbar a{
+    padding: 10px;
+    border-radius: var(--border-radius);
+}
+
+.topbar a:hover {
+    color: var(--top-color-hover);
+    background-color: var(--top-bg-hover);
+}
+
+.topbar .left ,
+.topbar .right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar .left {
+    justify-content: flex-start;
+}
+
+.topbar .center{
+    flex 0 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.topbar .right {
+    justify-content: flex-end;
+}
+
+.sideMenu {
+    padding: 6px;
+}
+
+#docsIndex details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: 
+        block-size 0.4s ease,
+        content-visibility 0.4s allow-discrete;
+}
+
+#docsIndex details[open]::details-content {
+    block-size: auto;
+}
+
+#docsIndex {
+    margin-top: 50px;
+}
+
+#docsIndex summary {
+    display: flex;
+}
+
+#docsIndex img {
+    height: 25px;
+}
+
+#docsIndex details[name=kind] > summary {
+    padding: 1px 1px 1px 15px;
+}
+
+#docsIndex details[name=subject] > summary {
+    padding: 1px 1px 1px 30px;
+}
+
+#docsIndex div.page a {
+    padding: 1px 1px 1px 60px;
+}
+
+#docsIndex details[name=kind] {
+    background-color: var(--bg2);
+    border-width: 1px 0px 1px 0px;
+    border-style: solid;
+    border-color: var(--bg1-hover);
+}
+    
+#docsIndex details[name=subject] {
+    background-color: var(--bg1);
+}
+
+#docsIndex details[name=kind] > summary {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+#docsIndex details[name=subject] > summary {
+    padding-top : 5px;
+}
+
+#docsIndex div.page {
+    font-size: 0.8rem;
+}
+
+#docsIndex summary:hover,
+#docsIndex div.page:hover {
+    background-color: var(--bg1-hover);
+}
+    
+#docsIndex div.page {
+    position: relative;
+}
+
+#docsIndex div.page a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+}
+
+#content {
+    counter-reset: l1;
+}
+
+#content h1.num:before,
+#content h2.num:before,
+#content h3.num:before,
+#content h4.num:before {
+    content: attr(data-num) ": ";
+    color: var(--color1);
+}
+
+#toc > *:first-child {
+    margin-top: 70px;
+}
+#toc a.tocEntry.num:before {
+    content: attr(data-num);
+    color: var(--color1);
+}
+
+#toc a.tocEntry.num:before {
+    min-width: 40px;
+}
+
+#toc a{
+    display: flex;
+    gap: 5px;
+    font-size: 0.8rem;
+    margin: 1px 2px 0px 5px;
+}
+
+#toc a:hover {
+    background-color: var(--bg1-hover);
+}
+
+#content blockquote {
+    border-radius: var(--border-radius);
+    padding: 0px 5px 0px 5px;
+    border-width: 1px 1px 1px 5px;
+    border-style: solid;
+}
+
+#content blockquote img {
+    background-color: inherit;
+    border-radius: inherit;
+}
+
+#content blockquote:has(img[title=':bulb:']) {
+    background-color: var(--bg-tip);
+    border-color: var(--border-color-tip);
+}
+
+#content blockquote:has(img[title=':warning:']) {
+    background-color: var(--bg-warning);
+    border-color: var(--border-color-warning);
+}
+
+#content img {
+    border-radius: var(--border-radius);
+    max-width: 100%;
+    background-color: var(--img-bg-color); 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//// couleur de la page
+//$couleur : "grey";
+//
+//// couleur des titres
+//$couleur_h : #95c12b;
+//
+//// Couleur de base des élément "materialize"
+//$primary-color: color( $couleur , "lighten-4"); 
+//
+//// Caractères de la barre de navigation
+//$navbar-font-color: color($couleur, "darken-4");
+//
+//// Barre de navigation latérale de gauche
+//$sidenav-bg-color: color( $couleur, "lighten-2");
+//$sidenav-font-color: color($couleur, "darken-4");
+//$collapsible-header-color: color($couleur, "lighten-3");
+//$sidenav-width: 180px;
+//$sidenav-item-height: 25px;
+//
+//$h1-fontsize: 2.0rem !default;
+//$h2-fontsize: 1.8rem !default;
+//$h3-fontsize: 1.6rem !default;
+//$h4-fontsize: 1.4rem !default;
+//$h5-fontsize: 1.0rem !default;
+//$h6-fontsize: 1.0rem !default;
+//@import 'materialize/materialize';
+// 
+//body {
+//    background-color: var(--bg);
+//    scrollbar-width: thin;
+//    scrollbar-color: rgb(140,140,148) transparent !important;
+//    color: rgb(115,115,115);
+//    h1:not(:first-of-type) {
+//        margin-top : 1.8em;
+//    }
+//}
+//
+//strong {
+//    font-weight: 600;
+//}
+//
+//nav .brand-logo {
+//    margin-top: 4px;
+//}
+//
+//#slide-out{
+//    top: 65px;
+//    height: calc(100% - 65px);
+//    .title {
+//        line-height: 30px;
+//        padding-top: 15px;
+//        font-weight: 900;
+//        font-size: 1.1rem;
+//    }
+//    li.menu_active {
+//        font-weight: 900;
+//        background-color: color($couleur, "lighten-4");
+//        a {
+//            font-weight: 900;
+//        }
+//    }
+//    .divider {
+//        background-color: black;
+//    }
+//    img {
+//        margin-top: 3px;
+//        margin-right: 5px;
+//        height: 25px;
+//    }
+//    .collapsible .collapsible .collapsible-body a {
+//        font-size: 0.8rem;
+//    }
+//}
+//
+//#logo_container {
+//    img {
+//        height: 60px;
+//        padding-top: 5px;
+//    }
+//}
+//
+//#div_main {
+//    margin-left : $sidenav-width;
+//}
+//
+//#div_content {
+//    text-align: justify;
+//    padding-left : 30px;
+//    border-right: 1px solid var(--form-bg-color);
+//    counter-reset: l1;
+//    border-right: 1px solid color($couleur, "lighten-4");;
+//    height: calc(100% - 65px);
+//    h1, h2, h3, h4 {
+//        text-align: left;
+//        color: $couleur_h;
+//    }
+//
+//    h5 {
+//        font-weight: bolder;
+//        margin-bottom: 0px;
+//        margin-left : 20px;
+//        + p {
+//            margin-top : 0px;
+//            margin-left : 20px;
+//        }
+//    }
+//    h6 {
+//        font-weight: bolder;
+//        margin-bottom: 0px;
+//        margin-left : 40px;
+//        + p {
+//            margin-top : 0px;
+//            margin-left : 40px;
+//        }
+//    }
+//    img {
+//        max-width:100%;
+//    }
+//
+//    hr {
+//        color: $couleur_h;	
+//    }
+//    div.language-plaintext{
+//        background-color: color($couleur, "lighten-4");
+//        pre {
+//            @media #{$medium-and-down} {
+//                font-size: 0.53rem;
+//            }
+//            @media #{$large-and-up} {
+//                font-size: 0.7rem;
+//            }
+//            @media #{$extra-large-and-up} {
+//                font-size: 1rem;
+//            }
+//            font-size: 0.6rem;
+//            padding: 8px;
+//        }
+//    }
+//
+//    code.language-plaintext {
+//        background-color: rgba(0,0,0,0.15);
+//    }
+//
+//    table {
+//        td, th {
+//            padding: 4px 10px;
+//        }
+//        td.subtitle {
+//            background-color: rgba(0,0,0,0.05);
+//            border-top: 3px solid rgba(0,0,0,0.24);
+//            text-align: center;
+//            font-weight: bold;
+//        }
+//    }
+//    table.commandes,
+//    table.endpoint {
+//        font-size: 10px;
+//    }
+//
+////@media only screen and (max-width : 992px) {
+//@media #{$medium-and-down} {
+//    #div_main {
+//        margin : 0px !important;
+//    }
+//}
+//
+//.tocAnchor {
+//    color: color($couleur, "base");
+//    font-size: 0.9rem;
+//}
+//
+//.tocAnchor:hover {
+//    color: color($couleur, "darken-3");
+//}
+//
+//.tocAnchor.active {
+//    color: color($couleur, "base");
+//    font-weight: bolder;
+//}
+//
+//.tocAnchor.active:hover {
+//    color: color($couleur, "darken-4");
+//    font-weight: bolder;
+//}

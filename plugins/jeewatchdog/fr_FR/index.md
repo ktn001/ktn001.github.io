@@ -1,7 +1,6 @@
 ---
 layout : default
 pluginId : jeewatchdog
-plugin : JeeWatchdog
 lang: fr_FR
 
 img01: 01_shema_shelly_usb.png
@@ -28,9 +27,11 @@ vmaintenance_on: vmaintenance_on
 vmaintenance_off: vmaintenance_off
 other: other
 ---
-# Plugin {{page.plugin}} ({{page.pluginId}}) pour Jeedom
+{% include init_vars %}
 
-Le plugin {{page.plugin}} gère un équipement externe qui doit recevoir régulièrement un signe de vie
+# Plugin {{pluginLabel}} ({{page.pluginId}}) pour Jeedom
+
+Le plugin {{pluginLabel}} gère un équipement externe qui doit recevoir régulièrement un signe de vie
 de Jeedom. Si aucun signe de vie n'est reçue durant un certain temps, l'équipement externe coupe
 l'alimentation de Jeedom durant quelques secondes pour forcer un redémarrage.
 
@@ -78,7 +79,7 @@ J'ai réalisé un équipement avec les composants suivants:
 
 Une fois le câblage prêt, vous pouvez alimenter le Shelly et y configurer une adresse IP fixe et
 fixe un password (le password n'est pas obligatoire mais fortement recommandé). Le reste de la
-configuration sera effectué par le plugin {{page.plugin}}
+configuration sera effectué par le plugin {{pluginLabel}}
 
 > :bulb: Ne pas alimenter Jeedom via cet équipement avant d'avoir terminé la configuration de
 > l'équipement dans le plugin

@@ -12,6 +12,7 @@ on:
       - main
     paths:
       - 'plugins/*/fr_FR/**'
+      - 'utilitaires/*/fr_FR/**'
       - 'index/fr_FR/**'
 
 permissions:

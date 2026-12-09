@@ -1,5 +1,7 @@
 ---
 layout: default
+lang: fr_FR
+utilId: traduitjdm
 ---
 # Release Notes
 ---

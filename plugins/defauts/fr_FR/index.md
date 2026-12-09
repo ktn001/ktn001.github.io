@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : defauts
-plugin : Défauts
 lang: fr_FR
+
 img01: 01_config_plugin.png
 img02: 02_config_surveillance.png
 img03: 03_config_consigne.png
@@ -19,8 +19,10 @@ img13: 13_defauts_deuxieme_defaut_bw.png
 img14: 14_defauts_plus_de_defaut_pas_acquitte.png
 img15: 15_defauts_plus_de_defaut_pas_acquitte_bw.png
 ---
-# Plugin "{{page.plugin}}" pour Jeedom.
-Le plugin **{{page.plugin}}** permet de détecter des défauts en vérifiant la cohérence entre un état et une mesure.
+{% include init_vars %}
+
+# Plugin "{{pluginLabel}}" pour Jeedom.
+Le plugin **{{pluginLabel}}** permet de détecter des défauts en vérifiant la cohérence entre un état et une mesure.
 
 # Quelques exemples:
 {: .num}
@@ -41,7 +43,7 @@ Le plugin ne nécessite aucune configuration, il faut juste l’activer.
 # Les équipements
 {: .num}
 
-Un équipement **{{page.plugin}}** permet de surveiller la cohérence de plusieurs combinaisons d'état et de valeur. Une info
+Un équipement **{{pluginLabel}}** permet de surveiller la cohérence de plusieurs combinaisons d'état et de valeur. Une info
 indique pour chacune de ces surveillances si la situation actuelle est cohérente ou non.
 
 De plus, une info **défaut** est activée lorsqu'une surveillance détecte une incohérence. Cette info reste activée
@@ -50,7 +52,8 @@ jusqu'à ce qu'elle soit acquittée même si l'incohérence disparaît.
 ## Création
 {: .num}
 
-Les équipements **{{page.plugin}}** sont créés sur la page du plugin qui est atteignable via le menu `plugins`==> `Monitoring` ==> `{{page.plugin}}`.
+Les équipements **{{pluginLabel}}** sont créés sur la page du plugin qui est atteignable via le menu
+`plugins`==> `Monitoring` ==> `{{pluginLabel}}`.
 L'équipement est créé avec trois commandes:
 + Une commande **defaut**, de type info, qui indique si une incohérence est ou a été détectée par une des surveillances de l'équipement.
 + Une commande **Acquittement**, de type action, pour acquitter les défauts détectés.

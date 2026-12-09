@@ -1,9 +1,9 @@
 ---
 layout: default
 title : volvocars
-plugin : volvocars
 lang: fr_FR
 ---
+{% include init_vars %}
 
 # Release notes
 

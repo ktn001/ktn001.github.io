@@ -12,57 +12,59 @@ plugins:
 docs:
   Plugins:
     defauts:
+      label: Défauts
       icon : defauts_icon.png
       pages:
         doc: index.html
         changeLog: changelog.html
     jeewatchdog:
-      icon: jeewatchdog_icon.png
+      label: JeeWatchdog
+      icon : jeewatchdog_icon.png
       pages:
         doc: index.html
         changelog: changelog.html
     devolo_cpl:
+      label: Devolo CPL
       icon: devolo_cpl_icon.png
       pages:
         doc: index.html
         changelog: changelog.html
     EaseeCharger:
+      label: Chargeur Easee
       icon: EaseeCharger_icon.png
       pages:
         doc: index.html
         changeLog: changelog.html
     emulStore:
+      label: Emulateur de Store
       legacy: true
       icon: emulStore_icon.png
       pages:
         doc: index.html
         changeLog: changelog.html
-    #EVcharger:
-    #  icon : EVcharger_icon.png
-    #  pages:
-    #    doc utilisateurs: index.html
-    #    changeLog: changelog.html
-    #    Ajout d'un modèle: ajoutModel.html
-    #    Cmd des chargeurs: cmdCharger.html
     SmartMeterUSB:
+      label: SmartMeter USB
       legacy: true
       icon  : SmartMeterUSB_icon.png
       pages :
         doc : index.html
         changeLog: changelog.html
     swassist:
+      label : Switch assistant
       legacy: true
       icon : swassist_icon.png
       pages:
         doc: index.html
         changeLog: changelog.html
     velux:
+      label: Velux
       legacy: true
       icon : velux_icon.png
       pages:
         doc: index.html
         changeLog: changelog.html
     volvocars:
+      label: Volvo
       icon : volvocars_icon.png
       pages:
         doc: index.html
@@ -70,7 +72,7 @@ docs:
 
   Utilitaires:
     traduitjdm: 
-      legacy: true
+      label: Traduit Jeedom
       pages:
         doc: index.html
         changeLog: release_notes.html
