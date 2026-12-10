@@ -1,7 +1,6 @@
 ---
 layout : default
 pluginId : jeewatchdog
-plugin : JeeWatchdog
 lang: en_US
 
 img01: 01_shema_shelly_usb.png
@@ -28,9 +27,11 @@ vmaintenance_on: vmaintenance_on
 vmaintenance_off: vmaintenance_off
 other: other
 ---
-# Plugin {{page.plugin}} ({{page.pluginId}}) for Jeedom
+{% include init_vars %}
 
-The {{page.plugin}} plugin manages an external device that must receive a status check periodically
+# {{pluginLabel}} plugin ({{page.pluginId}}) for Jeedom
+
+The {{pluginLabel}} plugin manages an external device that must receive a status check periodically
 from Jeedom. If no signal is received for a certain period of time, the external device shuts down
 Cut the power to Jeedom for a few seconds to force a restart.
 
@@ -78,7 +79,7 @@ I built a system using the following components:
 
 Once the wiring is complete, you can power on the Shelly and configure a static IP address for it, and
 Set a password (a password is not required but is strongly recommended). The rest of the
-Configuration will be performed by the {{page.plugin}} plugin
+Configuration will be performed by the {{pluginLabel}} plugin
 
 > :bulb: Do not power Jeedom through this device until you have finished configuring
 > Equipment in the plugin
@@ -131,6 +132,8 @@ To set up the Shelly's Wi-Fi, you need to
 **You can reconnect to your Wi-Fi network.**
 
 ### Setting the administrator password
+{: .num}
+
 1. Open the web page at Shelly's new address
 1. Click `Settings` in the menu on the left
 1. Click `Authentication` in the center of the page (under **Device Settings**)
@@ -151,6 +154,7 @@ Setup. Just activate it after installation.
 {% include image.html img=page.img09 %}
 
 # Creating and Configuring a Device
+{: .num}
 
 You can configure a device from the **plugins → Monitoring → jeewatchdog** menu. The
 The **Add** button lets you create a new device; clicking on a device opens its page
@@ -259,6 +263,7 @@ Starting Jeedom.
 {% include image.html img=page.img12 %}
 
 # Maintenance mode
+{: .num}
 
 When in maintenance mode, the Shelly does not cut off power to the Jeedom server unless it
 shows no signs of life.
@@ -267,6 +272,7 @@ Depending on the model, the Shelly is configured with a physical "Now" button an
 Virtual maintenance.
 
 ## The physical maintenance button
+{: .num}
 
 The maintenance switch must be connected to the `SW` terminal on the Shelly.
 
@@ -276,3 +282,4 @@ Changes in the switch's state are therefore taken into account even if Jeedom is
 The *maintenance* command allows you to check the switch's position.
 
 ## The Virtual Maintenance Button
+{: .num}

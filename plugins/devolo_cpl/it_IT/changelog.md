@@ -1,9 +1,9 @@
 ---
 layout: default
 title : devolo_cpl
-plugin : devolo_cpl
 lang: it_IT
 ---
+{% include init_vars %}
 
 # Note di rilascio
 

@@ -1,6 +1,5 @@
 ---
 layout : default
-plugin : EaseeCharger
 pluginId : EaseeCharger
 lang : de_DE
 
@@ -44,8 +43,9 @@ other: other
 binary: binary
 numeric: numeric
 ---
+{% include init_vars %}
 
-# Plugin „EaseeCharger“ für Jeedom
+# Plugin „{{pluginLabel}}“ für Jeedom
 
 Mit dem Plugin **EaseeCharger** lassen sich `Easee`-Ladegeräte für Elektrofahrzeuge in
 eine Jeedom-Instanz.
@@ -213,7 +213,7 @@ Text und Bild:
 
 bietet
 
-{% include image.html img="etat_5_notext.png" %}
+{% include image.html img=page.img15 %}
 
 ### Kabelarretierung
 {: .num}

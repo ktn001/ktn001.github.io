@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : defauts
-plugin : Défauts
 lang: es_ES
+
 img01: 01_config_plugin.png
 img02: 02_config_surveillance.png
 img03: 03_config_consigne.png
@@ -19,8 +19,10 @@ img13: 13_defauts_deuxieme_defaut_bw.png
 img14: 14_defauts_plus_de_defaut_pas_acquitte.png
 img15: 15_defauts_plus_de_defaut_pas_acquitte_bw.png
 ---
-# Complemento «{{page.plugin}}» para Jeedom.
-El complemento **{{page.plugin}}** permite detectar fallos comprobando la coherencia entre un estado y una lectura.
+{% include init_vars %}
+
+# Complemento «{{pluginLabel}}» para Jeedom.
+El complemento **{{pluginLabel}}** permite detectar fallos comprobando la coherencia entre un estado y una lectura.
 
 # Algunos ejemplos:
 {: .num}
@@ -41,7 +43,7 @@ El complemento no requiere ninguna configuración, solo hay que activarlo.
 # Los equipos
 {: .num}
 
-Un dispositivo **{{page.plugin}}** permite supervisar la coherencia de varias combinaciones de estado y valor. Información
+Un dispositivo **{{pluginLabel}}** permite supervisar la coherencia de varias combinaciones de estado y valor. Información
 indica, para cada uno de estos controles, si la situación actual es coherente o no.
 
 Además, se activa una notificación **por error** cuando un sistema de supervisión detecta una inconsistencia. Esta notificación permanece activa
@@ -50,7 +52,8 @@ hasta que se resuelva, aunque desaparezca la incoherencia.
 ## Creación
 {: .num}
 
-Los dispositivos **{{page.plugin}}** se crean en la página del complemento, a la que se puede acceder a través del menú `complementos` ==> `Monitorización` ==> `{{page.plugin}}`.
+Los dispositivos **{{pluginLabel}}** se crean en la página del complemento, a la que se puede acceder a través del menú
+`plugins`==> `Monitorización` ==> `{{pluginLabel}}`.
 El equipo se configura mediante tres mandos:
 + Un comando **por defecto**, de tipo informativo, que indica si se ha detectado o se ha detectado alguna inconsistencia por parte de uno de los sistemas de supervisión del equipo.
 + Un comando **Confirmación**, de tipo acción, para confirmar los fallos detectados.

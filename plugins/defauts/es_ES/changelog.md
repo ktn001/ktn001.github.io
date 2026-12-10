@@ -1,9 +1,9 @@
 ---
 layout : default
-title : defectos
 plugin: defauts
 lang : es_ES
 ---
+{% include init_vars %}
 
 # Notas de la versión
 

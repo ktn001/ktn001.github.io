@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : defauts
-plugin : Défauts
 lang: pt_PT
+
 img01: 01_config_plugin.png
 img02: 02_config_surveillance.png
 img03: 03_config_consigne.png
@@ -19,8 +19,10 @@ img13: 13_defauts_deuxieme_defaut_bw.png
 img14: 14_defauts_plus_de_defaut_pas_acquitte.png
 img15: 15_defauts_plus_de_defaut_pas_acquitte_bw.png
 ---
-# Plugin «{{page.plugin}}» para o Jeedom.
-O plugin **{{page.plugin}}** permite detetar falhas, verificando a coerência entre um estado e uma medição.
+{% include init_vars %}
+
+# Plugin «{{pluginLabel}}» para o Jeedom.
+O plugin **{{pluginLabel}}** permite detetar falhas, verificando a coerência entre um estado e uma medição.
 
 # Alguns exemplos:
 {: .num}
@@ -41,7 +43,7 @@ O plugin não requer qualquer configuração, basta ativá-lo.
 # Os equipamentos
 {: .num}
 
-Um equipamento **{{page.plugin}}** permite monitorizar a coerência de várias combinações de estado e valor. Uma informação
+Um equipamento **{{pluginLabel}}** permite monitorizar a coerência de várias combinações de estado e valor. Uma informação
 indica, para cada uma destas monitorizações, se a situação atual é coerente ou não.
 
 Além disso, é ativada uma notificação **de falha** quando um sistema de monitorização deteta uma inconsistência. Esta notificação permanece ativada
@@ -50,7 +52,8 @@ até que seja absolvida, mesmo que a incoerência desapareça.
 ## Criação
 {: .num}
 
-Os equipamentos **{{page.plugin}}** são criados na página do plugin, acessível através do menu `plugins` ==> `Monitorização` ==> `{{page.plugin}}`.
+Os equipamentos **{{pluginLabel}}** são criados na página do plugin, acessível através do menu
+`plugins`==> `Monitorização` ==> `{{pluginLabel}}`.
 O equipamento foi concebido com três comandos:
 + Um comando **padrão**, do tipo «info», que indica se foi ou está a ser detetada uma inconsistência por um dos sistemas de monitorização do equipamento.
 + Um comando **Confirmação**, do tipo ação, para confirmar as falhas detetadas.

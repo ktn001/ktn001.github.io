@@ -1,9 +1,9 @@
 ---
 layout : default
-title : falhas
 plugin: defauts
 lang : pt_PT
 ---
+{% include init_vars %}
 
 # Notas de lançamento
 

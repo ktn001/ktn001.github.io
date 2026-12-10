@@ -1,9 +1,9 @@
 ---
 layout : default
-title : Fehler
 plugin: defauts
 lang : de_DE
 ---
+{% include init_vars %}
 
 # Versionshinweise
 

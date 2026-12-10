@@ -1,7 +1,6 @@
 ---
 layout : default
 pluginId : jeewatchdog
-plugin : JeeWatchdog
 lang: pt_PT
 
 img01: 01_shema_shelly_usb.png
@@ -28,9 +27,11 @@ vmaintenance_on: vmaintenance_on
 vmaintenance_off: vmaintenance_off
 other: other
 ---
-# Plugin {{page.plugin}} ({{page.pluginId}}) para o Jeedom
+{% include init_vars %}
 
-O plugin {{page.plugin}} gere um equipamento externo que deve receber regularmente um sinal de funcionamento
+# Plugin {{pluginLabel}} ({{page.pluginId}}) para o Jeedom
+
+O plugin {{pluginLabel}} gere um equipamento externo que deve receber regularmente um sinal de funcionamento
 da Jeedom. Se não for recebido qualquer sinal de atividade durante um determinado período de tempo, o equipamento externo desliga-se
 desligar a alimentação do Jeedom durante alguns segundos para forçar um reinício.
 
@@ -78,7 +79,7 @@ Construí um equipamento com os seguintes componentes:
 
 Assim que a instalação elétrica estiver pronta, pode ligar o Shelly à corrente e configurar-lhe um endereço IP fixo e
 defina uma palavra-passe (a palavra-passe não é obrigatória, mas é altamente recomendada). O resto da
-A configuração será efetuada pelo plugin {{page.plugin}}
+A configuração será efetuada pelo plugin {{pluginLabel}}
 
 > :bulb: Não ligue o Jeedom a este equipamento antes de ter concluído a configuração de
 > o equipamento no plugin
@@ -131,6 +132,8 @@ Para configurar o Wi-Fi do Shelly, é necessário
 **Pode voltar a ligar-se à sua rede Wi-Fi.**
 
 ### Configuração da palavra-passe de administrador
+{: .num}
+
 1. Abrir a página Web no novo endereço do Shelly
 1. Clique em «Configurações» no menu à esquerda
 1. Clique em «Autenticação» na parte central da página (em **Definições do dispositivo**)
@@ -151,6 +154,7 @@ configuração. Basta ativá-la após a instalação.
 {% include image.html img=page.img09 %}
 
 # Criação e configuração de um equipamento
+{: .num}
 
 A configuração de um equipamento é feita a partir do menu **plugins → Monitorização → jeewatchdog**. O
 O botão **Adicionar** permite criar um novo equipamento; ao clicar num equipamento, abre-se a sua página de
@@ -259,6 +263,7 @@ Inicialização do Jeedom.
 {% include image.html img=page.img12 %}
 
 # O modo de manutenção
+{: .num}
 
 Quando está no modo de manutenção, o Shelly não corta a alimentação do servidor Jeedom se não
 não dá sinais de vida.
@@ -267,6 +272,7 @@ Dependendo do modelo, o Shelly está configurado com um botão físico «Agora»
 manutenção virtual.
 
 ## O botão de manutenção física
+{: .num}
 
 O interruptor de manutenção deve ser ligado ao terminal `SW` do Shelly.
 
@@ -276,3 +282,4 @@ As alterações no estado do interruptor são, portanto, tidas em conta mesmo qu
 O comando *manutenção* permite saber a posição do interruptor.
 
 ## O botão virtual de manutenção
+{: .num}

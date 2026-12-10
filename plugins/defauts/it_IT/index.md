@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : defauts
-plugin : Défauts
 lang: it_IT
+
 img01: 01_config_plugin.png
 img02: 02_config_surveillance.png
 img03: 03_config_consigne.png
@@ -19,8 +19,10 @@ img13: 13_defauts_deuxieme_defaut_bw.png
 img14: 14_defauts_plus_de_defaut_pas_acquitte.png
 img15: 15_defauts_plus_de_defaut_pas_acquitte_bw.png
 ---
-# Plugin "{{page.plugin}}" per Jeedom.
-Il plugin **{{page.plugin}}** consente di rilevare i guasti verificando la coerenza tra uno stato e una misurazione.
+{% include init_vars %}
+
+# Plugin "{{pluginLabel}}" per Jeedom.
+Il plugin **{{pluginLabel}}** consente di rilevare i guasti verificando la coerenza tra uno stato e una misura.
 
 # Alcuni esempi:
 {: .num}
@@ -41,7 +43,7 @@ Il plugin non richiede alcuna configurazione, basta semplicemente attivarlo.
 # Le apparecchiature
 {: .num}
 
-Un dispositivo **{{page.plugin}}** consente di monitorare la coerenza di diverse combinazioni di stati e valori. Informazioni
+Un dispositivo **{{pluginLabel}}** consente di monitorare la coerenza di diverse combinazioni di stati e valori. Informazioni
 indica, per ciascuno di questi controlli, se la situazione attuale è coerente o meno.
 
 Inoltre, quando un sistema di monitoraggio rileva un'incongruenza, viene attivato un avviso **di errore**. Tale avviso rimane attivo
@@ -50,7 +52,8 @@ fino a quando non viene assolta, anche se l'incoerenza scompare.
 ## Creazione
 {: .num}
 
-I dispositivi **{{page.plugin}}** vengono creati nella pagina del plugin, accessibile tramite il menu `plugins`==> `Monitoring` ==> `{{page.plugin}}`.
+I dispositivi **{{pluginLabel}}** vengono creati nella pagina del plugin, accessibile tramite il menu
+`plugin`==> `Monitoraggio` ==> `{{pluginLabel}}`.
 Il sistema è dotato di tre comandi:
 + Un comando **predefinito**, di tipo informativo, che indica se è stata rilevata o è stata rilevata un'incongruenza da uno dei sistemi di monitoraggio dell'apparecchiatura.
 + Un comando **Conferma**, di tipo azione, per confermare i guasti rilevati.

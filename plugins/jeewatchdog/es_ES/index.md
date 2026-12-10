@@ -1,7 +1,6 @@
 ---
 layout : default
 pluginId : jeewatchdog
-plugin : JeeWatchdog
 lang: es_ES
 
 img01: 01_shema_shelly_usb.png
@@ -28,9 +27,11 @@ vmaintenance_on: vmaintenance_on
 vmaintenance_off: vmaintenance_off
 other: other
 ---
-# Complemento {{page.plugin}} ({{page.pluginId}}) para Jeedom
+{% include init_vars %}
 
-El complemento {{page.plugin}} gestiona un dispositivo externo que debe recibir periódicamente una señal de funcionamiento
+# Complemento {{pluginLabel}} ({{page.pluginId}}) para Jeedom
+
+El complemento {{pluginLabel}} gestiona un dispositivo externo que debe recibir periódicamente una señal de funcionamiento
 de Jeedom. Si no se recibe ninguna señal de actividad durante un tiempo determinado, el equipo externo se apaga
 desconectar la alimentación de Jeedom durante unos segundos para forzar un reinicio.
 
@@ -78,7 +79,7 @@ He montado un equipo con los siguientes componentes:
 
 Una vez que el cableado esté listo, puedes conectar el Shelly a la corriente y configurarle una dirección IP fija y
 establece una contraseña (la contraseña no es obligatoria, pero se recomienda encarecidamente). El resto de la
-La configuración se realizará mediante el complemento {{page.plugin}}
+La configuración se realizará mediante el complemento {{pluginLabel}}
 
 > :bulb: No conectes Jeedom a este equipo hasta que hayas terminado de configurar
 > los dispositivos en el complemento
@@ -131,6 +132,8 @@ Para configurar la conexión Wi-Fi del Shelly, hay que
 **Puedes volver a conectarte a tu red wifi.**
 
 ### Configuración de la contraseña de administrador
+{: .num}
+
 1. Abrir la página web con la nueva dirección de Shelly
 1. Haz clic en «Configuración» en el menú de la izquierda
 1. Haz clic en «Autenticación» en la parte central de la página (debajo de **Configuración del dispositivo**)
@@ -151,6 +154,7 @@ Configuración. Basta con activarla tras la instalación.
 {% include image.html img=page.img09 %}
 
 # Creación y configuración de un dispositivo
+{: .num}
 
 La configuración de un dispositivo se realiza desde el menú **plugins → Monitoring → jeewatchdog**. El
 El botón **Añadir** permite crear un nuevo dispositivo; al hacer clic en un dispositivo, se abre su página de
@@ -259,6 +263,7 @@ Inicio de Jeedom.
 {% include image.html img=page.img12 %}
 
 # El modo de mantenimiento
+{: .num}
 
 Cuando está en modo mantenimiento, el Shelly no corta la alimentación del servidor Jeedom si no
 no da señales de vida.
@@ -267,6 +272,7 @@ Según el modelo, el Shelly se configura con un botón físico «Ahora» y/o un 
 mantenimiento virtual.
 
 ## El botón de mantenimiento físico
+{: .num}
 
 El interruptor de mantenimiento debe conectarse al borne «SW» del Shelly.
 
@@ -276,3 +282,4 @@ Por lo tanto, los cambios de estado del interruptor se tienen en cuenta incluso 
 El comando *mantenimiento* permite conocer la posición del interruptor.
 
 ## El botón virtual de mantenimiento
+{: .num}

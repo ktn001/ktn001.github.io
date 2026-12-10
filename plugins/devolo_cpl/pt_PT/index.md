@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : devolo_cpl
-plugin : devolo_cpl
 lang: pt_PT
+
 img01: 01_configuration_plugin.png
 img02: 02_icones_gestion_plugin.png
 img03: 03_equipement_non_configure.png
@@ -22,7 +22,9 @@ img16: 16_panel_debits_CPL.png
 img17: 17_panel_wifi_AP.png
 img18: 18_panel_wifi_client.png
 ---
-# Plugin «devolo_cpl» para o Jeedom
+{% include init_vars %}
+
+# Plugin «{{pluginLabel}}» para o Jeedom.
 
 O plugin permite integrar os dispositivos PLC da Devolo no Jeedom
 
@@ -80,7 +82,6 @@ O plugin inclui modelos para os seguintes tipos:
 # Instalação e configuração do plugin
 {: .num}
 
-
 ## Instalação do plugin
 {: .num}
 
@@ -90,7 +91,7 @@ Depois de instalado, é necessário ativá-lo e, em seguida, iniciar a instalaç
 ## Configuração do plugin
 {: .num}
 
-{% include image.html img=img01 %}
+{% include image.html img=page.img01 %}
 
 + **Plugin**
 : Configuração geral do plugin:
@@ -151,7 +152,7 @@ não gerenciáveis.
 
 Na página de gestão do plugin, clique no ícone «sincronização»:
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 É criado automaticamente um equipamento Jeedom para cada dispositivo detetado.
 
@@ -170,12 +171,12 @@ O equipamento é selecionado tendo em conta o país configurado para o plugin.
 
 Na página de gestão do plugin, clique no ícone «Adicionar»:
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 É necessário introduzir o nome do novo equipamento antes de aceder à página de
 configuração do equipamento.
 
-{% include image.html img=img03 %}
+{% include image.html img=page.img03 %}
 
 É necessário, portanto,
 + Selecione o tipo de equipamento. A lista de parâmetros específicos será
@@ -189,10 +190,10 @@ de série, pode introduzir qualquer texto.)*
 > :bulb: O número de série deve ser único, mas, por enquanto, o plugin não verifica isso.
 
 ##### Equipamento controlável:
-{% include image.html img=img04 %}
+{% include image.html img=page.img04 %}
 
 ##### Equipamento não gerenciável:
-{% include image.html img=img05 %}
+{% include image.html img=page.img05 %}
 
 ## Conclusão da configuração
 {: .num}
@@ -283,10 +284,10 @@ O widget **Devolo_cpl/J_h_m** apresenta este valor no formato
 `<dias> <horas>:<minutos>` (`<horas>:<minutos>` se dias = 0)
 
 ##### Widget e janela pop-up do painel de controlo:
-{% include image.html img=img06 %} {% include image.html img=img08 %}
+{% include image.html img=page.img06 %} {% include image.html img=page.img08 %}
 
 ##### Widget e janela pop-up no telemóvel:
-{% include image.html img=img07 %} {% include image.html img=img09 %}
+{% include image.html img=page.img07 %} {% include image.html img=page.img09 %}
 + O comando info `guest_remaining` indica o tempo restante até à desativação
 da rede Wi-Fi para convidados. Este tempo é registado em minutos.
 
@@ -310,11 +311,11 @@ Os débitos PLC são recolhidos dos dispositivos a cada 5 minutos. Os valores s�
 são registadas na base de dados e são conservadas durante o período de retenção
 configurada na página de configuração do plugin.
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 Um clique no ícone «Redes PLC» abre uma janela modal com a apresentação das velocidades da rede PLC.
 
-{% include image.html img=img10 %}
+{% include image.html img=page.img10 %}
 
 ## As redes
 {: .num}
@@ -346,13 +347,13 @@ Se a opção correspondente tiver sido ativada na configuração do plugin, ser�
 a criação de comandos de débito para os fluxos ascendentes e descendentes é apresentada em
 a página de gestão das encomendas de um equipamento.
 
-{% include image.html img=img11 %}
+{% include image.html img=page.img11 %}
 
 Ao clicar nestes botões, é adicionado um comando à lista de comandos do equipamento.
 O logicalId do novo comando é `rate_upload` (velocidades de saída) ou
 `rate_download` (velocidade de descarregamento).
 
-{% include image.html img=img12 %}
+{% include image.html img=page.img12 %}
 
 Deve, então, introduzir um nome para o comando e verificar se o equipamento de destino
 (**Fluxo para:** ou **Fluxo de:**) proposto está correto antes de guardar o equipamento.
@@ -363,9 +364,9 @@ Deve, então, introduzir um nome para o comando e verificar se o equipamento de 
 O botão «Comandos de fluxo» abre uma janela pop-up com uma lista das inconsistências nos
 configurações dos controlos de caudal.
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
-{% include image.html img=img13 %}
+{% include image.html img=page.img13 %}
 
 ### Observações
 {: .num}
@@ -422,12 +423,12 @@ respeitada.
 ## Associação de nomes a endereços MAC
 {: .num}
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 O botão «Endereços MAC» na página de gestão do plugin abre uma janela modal para
 gestão dos endereços MAC dos equipamentos que se ligaram à rede Wi-Fi.
 
-{% include image.html img=img14 %}
+{% include image.html img=page.img14 %}
 
 Os nomes aqui associados aos endereços MAC serão utilizados em vez dos endereços MAC
 os gráficos.
@@ -437,7 +438,7 @@ os gráficos.
 
 O painel está acessível através do menu **Página inicial**
 
-{% include image.html img=img15 %}
+{% include image.html img=page.img15 %}
 
 O painel contém duas *guias*:
 * Uma funcionalidade denominada «Velocidades PLC» para o histórico das velocidades entre os equipamentos PLC
@@ -449,7 +450,7 @@ O painel contém duas *guias*:
 Ao abrir, o separador apresenta um gráfico do histórico dos caudais entre
 dois aparelhos.
 
-{% include image.html img=img16 %}
+{% include image.html img=page.img16 %}
 
 É possível:
 + Para adicionar um gráfico através do botão «Adicionar um gráfico»
@@ -463,9 +464,9 @@ Deixo-vos descobrir as outras funcionalidades do gráfico.
 
 Este separador permite visualizar o histórico das ligações Wi-Fi a um ponto de acesso (AP):
 
-{% include image.html img=img17 %}
+{% include image.html img=page.img17 %}
 
 Este separador também permite visualizar o histórico das ligações Wi-Fi de um equipamento Wi-Fi (cliente):
 
-{% include image.html img=img18 %}
+{% include image.html img=page.img18 %}
 

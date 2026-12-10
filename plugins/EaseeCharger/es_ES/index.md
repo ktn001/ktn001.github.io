@@ -1,6 +1,5 @@
 ---
 layout : default
-plugin : EaseeCharger
 pluginId : EaseeCharger
 lang : es_ES
 
@@ -44,8 +43,9 @@ other: other
 binary: binary
 numeric: numeric
 ---
+{% include init_vars %}
 
-# Complemento «EaseeCharger» para Jeedom
+# Complemento «{{pluginLabel}}» para Jeedom
 
 El complemento **EaseeCharger** permite integrar cargadores `Easee` para vehículos eléctricos en
 una instancia de Jeedom.
@@ -213,7 +213,7 @@ texto e imagen:
 
 ofrece
 
-{% include image.html img="etat_5_notext.png" %}
+{% include image.html img=page.img15 %}
 
 ### Bloqueo del cable
 {: .num}
