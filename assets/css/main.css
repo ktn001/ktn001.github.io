@@ -270,6 +270,7 @@ select#sel_lang {
     border-left-color: var(--color);
     border-left-width: 1px;
     border-left-style: solid;
+    transition: border-left-width 0.3s linear, padding-left 0.3s linear;
 }
 
 #toc a:hover {
