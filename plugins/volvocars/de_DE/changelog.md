@@ -1,9 +1,9 @@
 ---
 layout: default
 title : Volvo-Fahrzeuge
-plugin : volvocars
 lang: de_DE
 ---
+{% include init_vars %}
 
 # Versionshinweise
 

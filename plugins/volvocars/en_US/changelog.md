@@ -1,9 +1,9 @@
 ---
 layout: default
 title : Volvo cars
-plugin : volvocars
 lang: en_US
 ---
+{% include init_vars %}
 
 # Release Notes
 

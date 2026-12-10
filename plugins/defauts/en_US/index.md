@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : defauts
-plugin : Défauts
 lang: en_US
+
 img01: 01_config_plugin.png
 img02: 02_config_surveillance.png
 img03: 03_config_consigne.png
@@ -19,8 +19,10 @@ img13: 13_defauts_deuxieme_defaut_bw.png
 img14: 14_defauts_plus_de_defaut_pas_acquitte.png
 img15: 15_defauts_plus_de_defaut_pas_acquitte_bw.png
 ---
-# "{{page.plugin}}" plugin for Jeedom.
-The **{{page.plugin}}** plugin detects faults by verifying the consistency between a status and a measurement.
+{% include init_vars %}
+
+# "{{pluginLabel}}" plugin for Jeedom.
+The **{{pluginLabel}}** plugin detects faults by verifying the consistency between a status and a measurement.
 
 # Some examples:
 {: .num}
@@ -41,7 +43,7 @@ The plugin requires no configuration; you just need to activate it.
 # Equipment
 {: .num}
 
-A **{{page.plugin}}** device allows you to monitor the consistency of multiple combinations of states and values. Information
+A **{{pluginLabel}}** device allows you to monitor the consistency of multiple combinations of states and values. Information
 indicates for each of these monitoring tasks whether the current status is consistent or not.
 
 In addition, a **default** alert is triggered when a monitoring system detects an inconsistency. This alert remains active
@@ -50,7 +52,8 @@ until it is cleared, even if the inconsistency disappears.
 ## Design
 {: .num}
 
-**{{page.plugin}}** devices are created on the plugin page, which can be accessed via the `plugins` ==> `Monitoring` ==> `{{page.plugin}}` menu.
+**{{pluginLabel}}** devices are created on the plugin page, which can be accessed via the menu
+`plugins`==> `Monitoring` ==> `{{pluginLabel}}`.
 The device is configured with three commands:
 + A **default** command, of the "info" type, that indicates whether an inconsistency is or has been detected by one of the equipment's monitoring systems.
 + An **Acknowledgment** command, of the action type, used to acknowledge detected faults.

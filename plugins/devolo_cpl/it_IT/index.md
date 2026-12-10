@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : devolo_cpl
-plugin : devolo_cpl
 lang: it_IT
+
 img01: 01_configuration_plugin.png
 img02: 02_icones_gestion_plugin.png
 img03: 03_equipement_non_configure.png
@@ -22,7 +22,9 @@ img16: 16_panel_debits_CPL.png
 img17: 17_panel_wifi_AP.png
 img18: 18_panel_wifi_client.png
 ---
-# Plugin "devolo_cpl" per Jeedom
+{% include init_vars %}
+
+# Plugin "{{pluginLabel}}" per Jeedom.
 
 Il plugin consente di integrare i dispositivi PLC di Devolo in Jeedom
 
@@ -80,7 +82,6 @@ Nel plugin sono previsti modelli per le seguenti tipologie:
 # Installazione e configurazione del plugin
 {: .num}
 
-
 ## Installazione del plugin
 {: .num}
 
@@ -90,7 +91,7 @@ Una volta installato, è necessario attivarlo e quindi avviare l'installazione d
 ## Configurazione del plugin
 {: .num}
 
-{% include image.html img=img01 %}
+{% include image.html img=page.img01 %}
 
 + **Plugin**
 : Configurazione generale del plugin:
@@ -151,7 +152,7 @@ non gestibili.
 
 Nella pagina di gestione del plugin, cliccare sull'icona `sincronizzazione`:
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 Per ogni dispositivo rilevato viene creato automaticamente un dispositivo Jeedom.
 
@@ -170,12 +171,12 @@ L'attrezzatura viene selezionata tenendo conto del Paese configurato per il plug
 
 Nella pagina di gestione del plugin, clicca sull'icona `Aggiungi`:
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 È necessario inserire il nome del nuovo dispositivo prima di accedere alla pagina di
 configurazione dell'apparecchiatura.
 
-{% include image.html img=img03 %}
+{% include image.html img=page.img03 %}
 
 È quindi necessario
 + Selezionare il tipo di apparecchiatura. Verrà visualizzato l'elenco dei parametri specifici
@@ -189,10 +190,10 @@ di serie, è possibile inserire un testo a scelta.)*
 > :bulb: Il numero di serie deve essere univoco, ma al momento il plugin non lo verifica.
 
 ##### Dispositivi gestibili:
-{% include image.html img=img04 %}
+{% include image.html img=page.img04 %}
 
 ##### Apparecchiature non gestibili:
-{% include image.html img=img05 %}
+{% include image.html img=page.img05 %}
 
 ## Completamento della configurazione
 {: .num}
@@ -283,10 +284,10 @@ Il widget **Devolo_cpl/J_h_m** visualizza questo valore nel formato
 `<giorni> <ore>:<minuti>` (`<ore>:<minuti>` se giorni = 0)
 
 ##### Widget e popup nella dashboard:
-{% include image.html img=img06 %} {% include image.html img=img08 %}
+{% include image.html img=page.img06 %} {% include image.html img=page.img08 %}
 
 ##### Widget e popup per dispositivi mobili:
-{% include image.html img=img07 %} {% include image.html img=img09 %}
+{% include image.html img=page.img07 %} {% include image.html img=page.img09 %}
 + Il comando info `guest_remaining` indica il tempo rimanente prima della disattivazione
 del WiFi per gli ospiti. Questa durata è espressa in minuti.
 
@@ -310,11 +311,11 @@ I dati relativi alla velocità della rete PLC vengono raccolti dai dispositivi o
 registrate nel database e conservate per il periodo di conservazione
 configurata nella pagina di configurazione del plugin.
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 Cliccando sull'icona `Reti PLC` si apre una finestra modale che mostra le velocità di trasmissione PLC.
 
-{% include image.html img=img10 %}
+{% include image.html img=page.img10 %}
 
 ## Le reti
 {: .num}
@@ -346,13 +347,13 @@ Se l'opzione corrispondente è stata attivata nella configurazione del plugin, i
 la creazione dei comandi di flusso per i flussi ascendenti e discendenti viene visualizzata su
 la pagina di gestione degli ordini di un dispositivo.
 
-{% include image.html img=img11 %}
+{% include image.html img=page.img11 %}
 
 Cliccando su questi pulsanti si aggiunge un comando all'elenco dei comandi dell'apparecchio.
 Il logicalId del nuovo comando è `rate_upload` (velocità di upload) oppure
 `rate_download` (velocità di download).
 
-{% include image.html img=img12 %}
+{% include image.html img=page.img12 %}
 
 A questo punto è necessario inserire un nome per il comando e verificare se il dispositivo di destinazione
 (**Flusso verso:** o **Flusso da:**) proposto sia corretto prima di salvare l'apparecchiatura.
@@ -363,9 +364,9 @@ A questo punto è necessario inserire un nome per il comando e verificare se il 
 Il pulsante `Controlli di flusso` apre una finestra pop-up con un elenco delle incongruenze presenti nei
 configurazioni dei comandi di portata.
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
-{% include image.html img=img13 %}
+{% include image.html img=page.img13 %}
 
 ### Note
 {: .num}
@@ -422,12 +423,12 @@ rispettata.
 ## Associazione dei nomi agli indirizzi MAC
 {: .num}
 
-{% include image.html img=img02 %}
+{% include image.html img=page.img02 %}
 
 Il pulsante `Indirizzi MAC` nella pagina di gestione del plugin apre una finestra modale per
 gestione degli indirizzi MAC dei dispositivi che si sono connessi alla rete Wi-Fi.
 
-{% include image.html img=img14 %}
+{% include image.html img=page.img14 %}
 
 I nomi qui associati agli indirizzi MAC saranno utilizzati al posto degli indirizzi MAC
 i grafici.
@@ -437,7 +438,7 @@ i grafici.
 
 Il pannello è accessibile tramite il menu **Home**
 
-{% include image.html img=img15 %}
+{% include image.html img=page.img15 %}
 
 Il pannello contiene due *schede*:
 * Una voce denominata "Velocità PLC" per la cronologia delle velocità tra i dispositivi PLC
@@ -449,7 +450,7 @@ Il pannello contiene due *schede*:
 All'apertura, la scheda mostra un grafico della cronologia delle portate tra
 due dispositivi.
 
-{% include image.html img=img16 %}
+{% include image.html img=page.img16 %}
 
 È possibile:
 + Aggiungere un grafico tramite il pulsante `Aggiungi un grafico`
@@ -463,9 +464,9 @@ Vi invito a scoprire le altre funzionalità del grafico.
 
 Questa scheda consente di visualizzare la cronologia delle connessioni Wi-Fi a un punto di accesso (AP):
 
-{% include image.html img=img17 %}
+{% include image.html img=page.img17 %}
 
 Questa scheda consente inoltre di visualizzare la cronologia delle connessioni Wi-Fi di un dispositivo Wi-Fi (client):
 
-{% include image.html img=img18 %}
+{% include image.html img=page.img18 %}
 

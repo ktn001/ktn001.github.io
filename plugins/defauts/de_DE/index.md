@@ -1,8 +1,8 @@
 ---
 layout : default
 pluginId : defauts
-plugin : Défauts
 lang: de_DE
+
 img01: 01_config_plugin.png
 img02: 02_config_surveillance.png
 img03: 03_config_consigne.png
@@ -19,8 +19,10 @@ img13: 13_defauts_deuxieme_defaut_bw.png
 img14: 14_defauts_plus_de_defaut_pas_acquitte.png
 img15: 15_defauts_plus_de_defaut_pas_acquitte_bw.png
 ---
-# Plugin „{{page.plugin}}“ für Jeedom.
-Das Plugin **{{page.plugin}}** ermöglicht die Erkennung von Fehlern, indem es die Übereinstimmung zwischen einem Status und einem Messwert überprüft.
+{% include init_vars %}
+
+# Plugin „{{pluginLabel}}“ für Jeedom.
+Das Plugin **{{pluginLabel}}** ermöglicht die Erkennung von Fehlern, indem es die Übereinstimmung zwischen einem Status und einem Messwert überprüft.
 
 # Einige Beispiele:
 {: .num}
@@ -41,7 +43,7 @@ Das Plugin erfordert keine Konfiguration, es muss lediglich aktiviert werden.
 # Die Geräte
 {: .num}
 
-Mit dem Modul **{{page.plugin}}** lässt sich die Konsistenz mehrerer Kombinationen aus Zuständen und Werten überwachen. Eine Info
+Ein **{{pluginLabel}}**-Gerät ermöglicht es, die Konsistenz mehrerer Kombinationen aus Zuständen und Werten zu überwachen. Eine Info
 gibt für jede dieser Überwachungen an, ob die aktuelle Situation konsistent ist oder nicht.
 
 Außerdem wird eine **Fehler**-Meldung ausgelöst, wenn eine Überwachung eine Unstimmigkeit feststellt. Diese Meldung bleibt aktiv.
@@ -50,7 +52,8 @@ bis sie freigesprochen wird, auch wenn die Unstimmigkeit behoben ist.
 ## Entwicklung
 {: .num}
 
-Die Geräte **{{page.plugin}}** werden auf der Plugin-Seite erstellt, die über das Menü `Plugins` ==> `Überwachung` ==> `{{page.plugin}}` erreichbar ist.
+Die Geräte **{{pluginLabel}}** werden auf der Plugin-Seite angelegt, die über das Menü erreichbar ist
+`Plugins` ==> `Überwachung` ==> `{{pluginLabel}}`.
 Das Gerät verfügt über drei Bedienelemente:
 + Ein **Standard**-Befehl vom Typ „Info“, der angibt, ob von einer der Überwachungsfunktionen des Geräts eine Inkonsistenz erkannt wird oder wurde.
 + Ein Befehl vom Typ „**Quittierung**“ (Aktion), um die erkannten Fehler zu quittieren.

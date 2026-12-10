@@ -1,7 +1,6 @@
 ---
 layout : default
 pluginId : volvocars
-plugin : Volvo
 lang: it_IT
 
 creatorInfos: "Informazioni sull'autore"
@@ -31,8 +30,9 @@ img17: 17_editCompte.png
 img18: 18_accountLie.png
 img19: 19_configuration_nooauth.png
 ---
-{% capture imagesPath %}/images/{{ page.lang }}/{{ page.plugin }}{% endcapture %}
-# Plugin "volvocars" per Jeedom
+{% include init_vars %}
+
+# Plugin "{{pluginLabel}}" per Jeedom
 
 Il plugin **volvocars** consente a Jeedom di interagire con la vostra auto Volvo utilizzando
 le API di Volvocars.

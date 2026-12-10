@@ -1,6 +1,5 @@
 ---
 layout : default
-plugin : EaseeCharger
 pluginId : EaseeCharger
 lang : it_IT
 
@@ -44,8 +43,9 @@ other: other
 binary: binary
 numeric: numeric
 ---
+{% include init_vars %}
 
-# Plugin "EaseeCharger" per Jeedom
+# Plugin "{{pluginLabel}}" per Jeedom
 
 Il plugin **EaseeCharger** consente di integrare i caricabatterie `Easee` per veicoli elettrici in
 un'istanza di Jeedom.
@@ -213,7 +213,7 @@ testo e immagine:
 
 fornisce
 
-{% include image.html img="etat_5_notext.png" %}
+{% include image.html img=page.img15 %}
 
 ### Blocco del cavo
 {: .num}

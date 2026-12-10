@@ -1,9 +1,9 @@
 ---
 layout : default
 pluginId : jeewatchdog
-plugin : JeeWatchdog
 lang: es_ES
 ---
+{% include init_vars %}
 
 # Notas de la versión
 

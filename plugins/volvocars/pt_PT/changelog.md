@@ -1,9 +1,9 @@
 ---
 layout: default
 title : Volvocars
-plugin : volvocars
 lang: pt_PT
 ---
+{% include init_vars %}
 
 # Notas de lançamento
 

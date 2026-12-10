@@ -1,9 +1,10 @@
 ---
 layout : default
-title : EaseeCharger
-plugin : EaseeCharger
+plurginId : EaseeCharger
 lang: pt_PT
 ---
+{% include init_vars %}
+
 # Notas de lançamento
 
 **IMPORTANTE**
