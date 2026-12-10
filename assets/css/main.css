@@ -142,10 +142,16 @@ select#sel_lang {
     justify-content: flex-start;
 }
 
-.topbar .center{
+.topbar .center {
     flex 0 0 auto;
     display: flex;
     justify-content: center;
+}
+
+.topbar .center img {
+    position: relative;
+    top; 6px;
+    height : 50px;
 }
 
 .topbar .right {
@@ -338,184 +344,3 @@ select#sel_lang {
 #content table.endpoint {
     font-size: 10px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-//// couleur de la page
-//$couleur : "grey";
-//
-//// couleur des titres
-//$couleur_h : #95c12b;
-//
-//// Couleur de base des élément "materialize"
-//$primary-color: color( $couleur , "lighten-4"); 
-//
-//// Caractères de la barre de navigation
-//$navbar-font-color: color($couleur, "darken-4");
-//
-//// Barre de navigation latérale de gauche
-//$sidenav-bg-color: color( $couleur, "lighten-2");
-//$sidenav-font-color: color($couleur, "darken-4");
-//$collapsible-header-color: color($couleur, "lighten-3");
-//$sidenav-width: 180px;
-//$sidenav-item-height: 25px;
-//
-//$h1-fontsize: 2.0rem !default;
-//$h2-fontsize: 1.8rem !default;
-//$h3-fontsize: 1.6rem !default;
-//$h4-fontsize: 1.4rem !default;
-//$h5-fontsize: 1.0rem !default;
-//$h6-fontsize: 1.0rem !default;
-//@import 'materialize/materialize';
-// 
-//body {
-//    background-color: var(--bg);
-//    scrollbar-width: thin;
-//    scrollbar-color: rgb(140,140,148) transparent !important;
-//    color: rgb(115,115,115);
-//    h1:not(:first-of-type) {
-//        margin-top : 1.8em;
-//    }
-//}
-//
-//strong {
-//    font-weight: 600;
-//}
-//
-//nav .brand-logo {
-//    margin-top: 4px;
-//}
-//
-//#slide-out{
-//    top: 65px;
-//    height: calc(100% - 65px);
-//    .title {
-//        line-height: 30px;
-//        padding-top: 15px;
-//        font-weight: 900;
-//        font-size: 1.1rem;
-//    }
-//    li.menu_active {
-//        font-weight: 900;
-//        background-color: color($couleur, "lighten-4");
-//        a {
-//            font-weight: 900;
-//        }
-//    }
-//    .divider {
-//        background-color: black;
-//    }
-//    img {
-//        margin-top: 3px;
-//        margin-right: 5px;
-//        height: 25px;
-//    }
-//    .collapsible .collapsible .collapsible-body a {
-//        font-size: 0.8rem;
-//    }
-//}
-//
-//#logo_container {
-//    img {
-//        height: 60px;
-//        padding-top: 5px;
-//    }
-//}
-//
-//#div_main {
-//    margin-left : $sidenav-width;
-//}
-//
-//#div_content {
-//    text-align: justify;
-//    padding-left : 30px;
-//    border-right: 1px solid var(--form-bg-color);
-//    counter-reset: l1;
-//    border-right: 1px solid color($couleur, "lighten-4");;
-//    height: calc(100% - 65px);
-//    h1, h2, h3, h4 {
-//        text-align: left;
-//        color: $couleur_h;
-//    }
-//
-//    h5 {
-//        font-weight: bolder;
-//        margin-bottom: 0px;
-//        margin-left : 20px;
-//        + p {
-//            margin-top : 0px;
-//            margin-left : 20px;
-//        }
-//    }
-//    h6 {
-//        font-weight: bolder;
-//        margin-bottom: 0px;
-//        margin-left : 40px;
-//        + p {
-//            margin-top : 0px;
-//            margin-left : 40px;
-//        }
-//    }
-//    img {
-//        max-width:100%;
-//    }
-//
-//    hr {
-//        color: $couleur_h;	
-//    }
-//    div.language-plaintext{
-//        background-color: color($couleur, "lighten-4");
-//        pre {
-//            @media #{$medium-and-down} {
-//                font-size: 0.53rem;
-//            }
-//            @media #{$large-and-up} {
-//                font-size: 0.7rem;
-//            }
-//            @media #{$extra-large-and-up} {
-//                font-size: 1rem;
-//            }
-//            font-size: 0.6rem;
-//            padding: 8px;
-//        }
-//    }
-//
-//    code.language-plaintext {
-//        background-color: rgba(0,0,0,0.15);
-//    }
-//
-////@media only screen and (max-width : 992px) {
-//@media #{$medium-and-down} {
-//    #div_main {
-//        margin : 0px !important;
-//    }
-//}
-//
-//.tocAnchor {
-//    color: color($couleur, "base");
-//    font-size: 0.9rem;
-//}
-//
-//.tocAnchor:hover {
-//    color: color($couleur, "darken-3");
-//}
-//
-//.tocAnchor.active {
-//    color: color($couleur, "base");
-//    font-weight: bolder;
-//}
-//
-//.tocAnchor.active:hover {
-//    color: color($couleur, "darken-4");
-//    font-weight: bolder;
-//}

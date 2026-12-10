@@ -7,18 +7,6 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css?v=' | append: site.github.build_revision | relative_url }}">
 </head>
 <body>
-  <header class="topbar">
-    <span class="left">
-      <a href="/index.html"><i class="fas fa-bars"></i> Plugins Jeedom de KTN</a>
-    </span>
-    <span id="logo_container" class="center"></span>
-    <span class="right">
-      <a href="https://www.jeedom.com" target="_blank">Site Jeedom</a>
-      <a href="https://doc.jeedom.com" target="_blank">Doc Jeedom</a>
-      <a href="https://community.jeedom.com" target="_blank">Community</a>
-      <a href="https://market.jeedom.com" target="_blank">Market</a>
-    </span>
-  </header>
 
   <script>
     let language = '{{ page.lang | default: "fr_FR" }}'
@@ -26,6 +14,21 @@
     let utilId = '{{ page.utilId }}'
     let subjectId = pluginId || utilId
   </script>
+
+  <header class="topbar">
+    <span class="left">
+      <a href="/index.html"><i class="fas fa-bars"></i> Plugins Jeedom de KTN</a>
+    </span>
+    <span id="logo_container" class="center">
+      {% include icone.html pluginId=page.pluginId %}
+    </span>
+    <span class="right">
+      <a href="https://www.jeedom.com" target="_blank">Site Jeedom</a>
+      <a href="https://doc.jeedom.com" target="_blank">Doc Jeedom</a>
+      <a href="https://community.jeedom.com" target="_blank">Community</a>
+      <a href="https://market.jeedom.com" target="_blank">Market</a>
+    </span>
+  </header>
 
   <aside class="sideMenu">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
