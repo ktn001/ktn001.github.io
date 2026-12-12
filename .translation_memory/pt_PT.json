@@ -443,6 +443,7 @@
     "Correction d'un bug (Magic 2 LAN DINrail)": "Correção de um erro (Magic 2 LAN DINrail)",
     "Correction d'un bug JS dans le modal macInfos": "Correção de um erro de JavaScript no modal macInfos",
     "Correction d'un bug dans la sélection du pays.": "Correção de um erro na seleção do país.",
+    "Correction d'un bug dans laprocédure OAuth2 (merci @mikeul)": "Correção de um erro no procedimento OAuth2 (obrigado, @mikeul)",
     "Correction d'un bug dans le tri des commandes": "Correção de um erro na ordenação dos pedidos",
     "Correction d'un bug du widget dashboard/action/j_h_m": "Correção de um erro no widget dashboard/action/j_h_m",
     "Correction d'un bug mineur lorsqu'un kick est exécuté pendant le réécriture de script dans le Shelly": "Correção de um pequeno erro que ocorria quando se executava um «kick» durante a reescrita de um script no Shelly",

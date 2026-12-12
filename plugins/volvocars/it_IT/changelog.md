@@ -7,6 +7,9 @@ lang: it_IT
 
 # Note di rilascio
 
+### **2026/12/12**
++ Correzione di un bug nella procedura OAuth2 (grazie @mikeul)
+
 ### **2026/12/05**
 + Passaggio dall'ultima versione beta alla versione stabile
 
