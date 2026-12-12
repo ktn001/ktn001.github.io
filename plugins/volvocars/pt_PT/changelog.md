@@ -7,6 +7,9 @@ lang: pt_PT
 
 # Notas de lançamento
 
+### **2026/12/12**
++ Correção de um erro no procedimento OAuth2 (obrigado, @mikeul)
+
 ### **2026/12/05**
 + Transição da última versão beta para a versão estável
 

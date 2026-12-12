@@ -7,6 +7,9 @@ lang: es_ES
 
 # Notas de la versión
 
+### **2026/12/12**
++ Se ha corregido un error en el procedimiento OAuth2 (gracias, @mikeul)
+
 ### **2026/12/05**
 + Paso de la última versión beta a la versión estable
 

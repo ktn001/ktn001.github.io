@@ -7,6 +7,9 @@ lang: de_DE
 
 # Versionshinweise
 
+### **2026/12/12**
++ Behebung eines Fehlers im OAuth2-Verfahren (danke @mikeul)
+
 ### **2026/12/05**
 + Umstellung von der letzten Beta-Version auf die stabile Version
 
