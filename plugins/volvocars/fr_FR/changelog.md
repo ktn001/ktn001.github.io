@@ -7,6 +7,9 @@ lang: fr_FR
 
 # Release notes
 
+### **2026/12/12**
++ Correction d'un bug dans laprocédure OAuth2 (merci @mikeul)
+
 ### **2026/12/05**
 + Passage de le dernière beta en stable
 
